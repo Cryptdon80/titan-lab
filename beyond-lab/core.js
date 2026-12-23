@@ -38,4 +38,95 @@ function sensitivity(c, o){
   const high = simulate(c, Object.assign({}, o, { adoption: Math.min(95, base.adoption * 1.35), confidence: Math.min(98, base.confidence + 10) }));
   return { low, base, high };
 }
-if (typeof module !== "undefined") module.exports = { CONCEPTS, simulate, rankConcepts, sensitivity, clamp };
+const PRESETS = {
+  cautious: { label:"Cautious", adoptionMul:0.55, hoursMul:0.7, costMul:1.4, confidenceAdd:-18 },
+  base: { label:"Base", adoptionMul:1, hoursMul:1, costMul:1, confidenceAdd:0 },
+  bold: { label:"Bold", adoptionMul:1.45, hoursMul:1.3, costMul:0.85, confidenceAdd:12 }
+};
+function applyPreset(c, key){
+  const p = PRESETS[key] || PRESETS.base;
+  return { people:c.people, adoption:clamp(c.adoption*p.adoptionMul,1,95),
+    hours:clamp(c.hours*p.hoursMul,0.1,20), cost:Math.round(c.cost*p.costMul),
+    confidence:clamp(c.confidence+p.confidenceAdd,5,98) };
+}
+function breakevenAdoption(c, o){
+  o = o || {};
+  const people = clamp(o.people ?? c.people, 10, 100000);
+  const hours = clamp(o.hours ?? c.hours, 0.1, 20);
+  const cost = clamp(o.cost ?? c.cost, 0, 50000);
+  if (cost <= 0) return 0;
+  const valuePerActiveYear = hours * 12 * 6;
+  const neededActive = cost / valuePerActiveYear;
+  return Math.round(clamp(neededActive / people * 100, 0, 100) * 10) / 10;
+}
+function tornado(c, o){
+  const base = simulate(c, o);
+  const rows = [
+    ["Adoption", { adoption: Math.max(1, base.adoption*0.6) }, { adoption: Math.min(95, base.adoption*1.4) }],
+    ["Hours saved", { hours: Math.max(0.1, base.hours*0.6) }, { hours: base.hours*1.4 }],
+    ["People reached", { people: Math.max(10, base.people*0.5) }, { people: base.people*2 }],
+    ["Confidence", { confidence: Math.max(5, base.confidence-20) }, { confidence: Math.min(98, base.confidence+15) }],
+    ["Cost", { cost: base.cost*2 }, { cost: base.cost*0.5 }]
+  ].map(([label, lo, hi]) => ({
+    label,
+    low: simulate(c, Object.assign({}, o, lo)).impact,
+    high: simulate(c, Object.assign({}, o, hi)).impact,
+    base: base.impact
+  }));
+  rows.forEach(r => r.swing = Math.abs(r.high - r.low));
+  return rows.sort((a,b) => b.swing - a.swing);
+}
+function seededRandom(seed){
+  let s = (seed >>> 0) || 1;
+  return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function monteCarlo(c, o, runs, seed){
+  runs = clamp(runs || 400, 50, 5000);
+  const rnd = seededRandom(seed || 20261223);
+  const base = simulate(c, o);
+  const impacts = [];
+  for (let i=0;i<runs;i++){
+    const jitter = () => 0.55 + rnd()*0.95;
+    impacts.push(simulate(c, {
+      people: base.people * jitter(),
+      adoption: clamp(base.adoption * jitter(), 1, 95),
+      hours: clamp(base.hours * jitter(), 0.1, 20),
+      cost: base.cost * (0.7 + rnd()*0.8),
+      confidence: clamp(base.confidence + (rnd()*36 - 18), 5, 98)
+    }).impact);
+  }
+  impacts.sort((a,b)=>a-b);
+  const at = q => impacts[Math.min(impacts.length-1, Math.floor(q*impacts.length))];
+  const strong = impacts.filter(v => v >= 65).length;
+  return { runs, p10:at(0.1), p50:at(0.5), p90:at(0.9),
+    strongPct: Math.round(strong/impacts.length*100) };
+}
+function weightedRank(weights){
+  const w = Object.assign({ reach:28, time:22, novelty:18, feasibility:17, confidence:15 }, weights || {});
+  const total = Math.max(1, w.reach+w.time+w.novelty+w.feasibility+w.confidence);
+  return CONCEPTS.map(c => {
+    const r = simulate(c);
+    const reachScore = clamp(Math.log10(r.active+1)/5*100,0,100);
+    const score = Math.round((reachScore*w.reach + clamp(c.hours/5*100,0,100)*w.time +
+      c.novelty*w.novelty + c.feasibility*w.feasibility + c.confidence*w.confidence)/total);
+    return { id:c.id, name:c.name, score, impact:r.impact };
+  }).sort((a,b)=>b.score-a.score);
+}
+function validationPlan(c){
+  const r = simulate(c);
+  return {
+    concept: c.name,
+    interviews: 12,
+    landingTest: "One page, one promise, waitlist target " + Math.max(30, Math.round(r.active*0.02)) + " signups in 7 days",
+    conciergeTest: "Serve the first 10 users by hand before automating anything",
+    killCriteria: [
+      "Fewer than 5 of 12 interviews name the pain unprompted",
+      "Waitlist conversion under 8 percent from 300 targeted visits",
+      "Concierge users do not return in week two",
+      "Adoption needed to break even rises above " + Math.max(10, breakevenAdoption(c)*3) + " percent"
+    ],
+    buildSlice: "Smallest slice that delivers: " + c.tag
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { CONCEPTS, simulate, rankConcepts, sensitivity, clamp, PRESETS, applyPreset, breakevenAdoption, tornado, monteCarlo, weightedRank, validationPlan };
