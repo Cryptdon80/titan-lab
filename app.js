@@ -4,10 +4,16 @@ const burger=$("burger"),menu=$("menu"),scrim=$("scrim");
 function setMenu(open){menu.classList.toggle("open",open);burger.classList.toggle("open",open);scrim.classList.toggle("show",open);document.body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",String(open));burger.setAttribute("aria-label",open?"Close menu":"Open menu")}
 burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 scrim.addEventListener("click",()=>setMenu(false));
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false),true));
+window.addEventListener("hashchange",()=>setMenu(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
-const tilt=$("tilt");
-if(tilt&&matchMedia("(pointer:fine)").matches){tilt.addEventListener("mousemove",e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateZ(0)`});tilt.addEventListener("mouseleave",()=>tilt.style.transform="")}
+const tilt=$("tilt"),stage=$("stage");
+if(tilt&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ tilt.addEventListener("mousemove",e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(0)`;
+  tilt.style.setProperty("--mx",((x+.5)*100)+"%");tilt.style.setProperty("--my",((y+.5)*100)+"%");
+  if(stage)stage.querySelectorAll(".chip3d").forEach((c,i)=>{const d=(i+1)*4;c.style.translate=`${-x*d}px ${-y*d}px`})});
+ tilt.addEventListener("mouseleave",()=>{tilt.style.transform="";if(stage)stage.querySelectorAll(".chip3d").forEach(c=>c.style.translate="")})}
 let selected=null,last=null;
 function inputs(){return{theme:$("theme").value,track:$("track").value,hours:+$("hours").value,team:+$("team").value,demo:+$("demo").value,risk:+$("risk").value}}
 function render(){
@@ -18,7 +24,7 @@ function render(){
  <div class="row"><div><span class="pill">#${i+1} ${r.tag}</span><h3>${r.name}</h3></div><div class="score">${r.total.toFixed(1)}</div></div>
  <p>${r.pitch}</p><div class="bar"><i style="width:${r.total}%"></i></div>
  <div class="mini">${r.parts.map(p=>`<div>${p.label}<b>${p.value.toFixed(0)}</b></div>`).join("")}</div>
- <p style="font-size:14px"><strong style="color:#fff">Demo moment:</strong> ${r.demoMoment}<br><strong style="color:#fff">Kill risk:</strong> ${r.killRisk}</p></article>`).join("");
+ <p style="font-size:14px"><strong style="color:var(--ink)">Demo moment:</strong> ${r.demoMoment}<br><strong style="color:var(--ink)">Kill risk:</strong> ${r.killRisk}</p></article>`).join("");
  document.querySelectorAll(".concept").forEach(c=>{const pick=()=>{selected=c.dataset.id;render()};c.addEventListener("click",pick);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
  const top=ranked[0],sel=ranked.find(r=>r.id===selected);
  $("heroScore").textContent=top.total.toFixed(1);$("heroPick").textContent=top.name;$("heroWhy").textContent=top.why;$("heroBar").style.width=top.total+"%";
