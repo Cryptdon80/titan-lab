@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-mechanism="godly"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeyondLab - Pick the idea worth building</title>
+<meta name="description" content="Concept shortlist and impact simulator prepared for Build Beyond. Prep prototype, not a submission.">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<div class="orb orb-a"></div><div class="orb orb-b"></div>
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><circle cx="20.4" cy="8.2" r="1.4" fill="currentColor" stroke="none"/></svg></span>BeyondLab</a>
+  <span class="prep-pill">Prep prototype</span>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav id="menu" class="menu" aria-hidden="true">
+  <a href="#shortlist">Shortlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#simulator">Simulator <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#compare">Compare <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#proof">Proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Build Beyond prep - 1 to 15 Mar 2027 window - $5,000, one winner</p>
+    <h1>Do not build the first idea.<br><em>Build the one that survives the numbers.</em></h1>
+    <p class="lede">BeyondLab ranks six concept directions by reach, time saved, novelty, feasibility and confidence, then stress tests the winner before a single line of March code is written.</p>
+    <div class="cta-row"><a class="btn primary" href="#simulator">Run the simulator</a><a class="btn ghost" href="#shortlist">See the shortlist</a></div>
+    <div class="hero-grid">
+      <article class="tilt stat coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><strong id="topName">-</strong><span>current number one concept</span></article>
+      <article class="tilt stat teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><strong id="topHours">-</strong><span>hours saved per year, modelled</span></article>
+      <article class="tilt stat violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><strong id="topScore">-</strong><span>top impact score out of 100</span></article>
+    </div>
+  </section>
+
+  <section id="shortlist" class="section reveal">
+    <h2>Concept shortlist</h2><p class="sub">Six directions, one winner takes all, so the shortlist has to be honest. Tap a card to load it into the simulator.</p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="simulator" class="section reveal">
+    <h2>Impact simulator</h2><p class="sub">Move the sliders. Every number below recomputes live from the same core engine the tests cover.</p>
+    <div class="sim-grid">
+      <div class="panel tilt-soft">
+        <h3 id="simName">-</h3><p id="simPain" class="pain"></p>
+        <label>People who could use it <output id="oPeople"></output><input type="range" id="inPeople" min="100" max="20000" step="100"></label>
+        <label>Adoption percent <output id="oAdoption"></output><input type="range" id="inAdoption" min="1" max="95" step="1"></label>
+        <label>Hours saved per person monthly <output id="oHours"></output><input type="range" id="inHours" min="0.2" max="8" step="0.2"></label>
+        <label>Build and run cost in dollars <output id="oCost"></output><input type="range" id="inCost" min="0" max="10000" step="100"></label>
+        <label>Confidence percent <output id="oConfidence"></output><input type="range" id="inConfidence" min="5" max="98" step="1"></label>
+        <button class="btn primary" id="exportBtn" type="button">Copy decision brief</button>
+        <p id="exportMsg" class="msg" role="status"></p>
+      </div>
+      <div class="panel result">
+        <div class="score-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ring"/></svg><div><strong id="rImpact">-</strong><span>impact</span></div></div>
+        <dl>
+          <div><dt>Active users</dt><dd id="rActive">-</dd></div>
+          <div><dt>Hours saved yearly</dt><dd id="rHours">-</dd></div>
+          <div><dt>Value at $6 per hour</dt><dd id="rValue">-</dd></div>
+          <div><dt>Payback</dt><dd id="rPayback">-</dd></div>
+          <div><dt>Risk</dt><dd id="rRisk">-</dd></div>
+          <div><dt>Verdict</dt><dd id="rVerdict">-</dd></div>
+        </dl>
+        <h4>Sensitivity check</h4>
+        <div class="sens"><span>Low case<b id="sLow">-</b></span><span>Base case<b id="sBase">-</b></span><span>High case<b id="sHigh">-</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="section reveal">
+    <h2>Ranked comparison</h2><p class="sub">Default assumptions, ranked by impact score. The March build picks from the top of this table once the theme window opens.</p>
+    <div id="rankList" class="rank-list"></div>
+  </section>
+
+  <section id="proof" class="section reveal">
+    <h2>Proof of functionality</h2>
+    <div class="proof-grid">
+      <article><h3>What works now</h3><ul><li>Six concepts scored by one shared engine in core.js</li><li>Live sliders recompute users, hours, value, payback, risk and verdict</li><li>Low, base and high sensitivity cases on every run</li><li>Decision brief export to clipboard</li><li>Node tests cover ranking, clamping and sensitivity order</li></ul></article>
+      <article><h3>What is honest prep</h3><ul><li>Labelled prep: Build Beyond runs 1 to 15 Mar 2027, so this is concept work, not a submission</li><li>Numbers are modelled assumptions, not measured user data</li><li>No signup, no deploy, no submission has been made from this prototype</li><li>Final concept locks only when the March window and rules are confirmed</li></ul></article>
+      <article><h3>Rubric fit</h3><ul><li>Innovation 20 percent: original shortlist mechanism</li><li>Technical 25 percent: tested simulation core</li><li>Impact 25 percent: quantified time and value model</li><li>Design 15 percent: distinct 3D motion identity</li></ul></article>
+    </div>
+  </section>
+</main>
+<footer>BeyondLab prep prototype. Built for planning only. No spending, no signup, no submission.</footer>
+<script src="core.js"></script><script src="app.js"></script>
+<script src="audit-fix.js" defer></script></body></html>

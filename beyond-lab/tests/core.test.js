@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("assert");
+const {CONCEPTS,simulate,rankConcepts,sensitivity}=require("../core.js");
+assert.strictEqual(CONCEPTS.length,6);
+const ranked=rankConcepts();
+assert.ok(ranked[0].impact>=ranked[5].impact,"ranking sorted");
+ranked.forEach(r=>{assert.ok(r.impact>=0&&r.impact<=100);assert.ok(r.annualHours>0);});
+const c=CONCEPTS[0];
+const s=sensitivity(c);
+assert.ok(s.low.impact<=s.base.impact&&s.base.impact<=s.high.impact,"sensitivity order");
+const clamped=simulate(c,{people:999999,adoption:500,hours:99});
+assert.strictEqual(clamped.people,100000);assert.strictEqual(clamped.adoption,95);
+const bigger=simulate(c,{people:c.people*2});
+assert.ok(bigger.active>simulate(c).active,"more people, more active users");
+console.log("beyondlab core tests passed:",ranked.map(r=>r.name+" "+r.impact).join(", "));
