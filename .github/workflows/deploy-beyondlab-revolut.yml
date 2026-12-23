@@ -1,0 +1,37 @@
+name: Deploy BeyondLab Revolut
+on:
+  push:
+    paths: ['beyondlab-revolut.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract exact zip into beyond-lab only
+        run: |
+          set -e
+          test -f beyondlab-revolut.zip
+          rm -rf /tmp/beyond && mkdir -p /tmp/beyond
+          unzip -o beyondlab-revolut.zip -d /tmp/beyond
+          src=/tmp/beyond
+          if [ ! -f "$src/index.html" ]; then
+            nested=$(find "$src" -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$nested" ]; then src=$(dirname "$nested"); fi
+          fi
+          test -f "$src/index.html"
+          rm -rf beyond-lab
+          mkdir -p beyond-lab
+          cp -a "$src"/. beyond-lab/
+          rm beyondlab-revolut.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A beyond-lab beyondlab-revolut.zip
+          git commit -m 'Deploy BeyondLab Revolut exact zip to beyond-lab'
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
