@@ -1,14 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TitanLab prep lab. Not submission code</title><meta name="description" content="Prep concept picker and rubric simulator for HackTitan. Not submission code.">
-<link rel="stylesheet" href="styles.css?v=professional1">
-<link rel="stylesheet" href="logos.css?v=professional1"><link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22titanlab%20logo%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg-titanlab%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F97316%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237C2D12%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22url%28%23lg-titanlab%29%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2246%22%20height%3D%2246%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.28%29%22%2F%3E%3Cpath%20d%3D%22M10%2014h28l-4%206H27v18h-6V20h-7z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M14%2038h20%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="styles.css?v=menuclose1">
+<link rel="stylesheet" href="logos.css?v=menuclose1"><style>/* Menu close guarantee: a closed menu can never sit over the page, even with a stale stylesheet cached. */
+.menu:not(.open){transform:translateX(105%)!important;visibility:hidden!important;pointer-events:none!important}
+.scrim:not(.show){opacity:0!important;pointer-events:none!important}
+body:not(.menu-open){overflow-y:auto}
+html{overflow-x:visible}body{overflow-x:clip}main{overflow-x:clip}
+header{position:sticky;top:0}
+.menu{position:fixed;top:0;right:0;height:100dvh;z-index:55}
+.scrim{position:fixed;inset:0;z-index:54}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22titanlab%20logo%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg-titanlab%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F97316%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237C2D12%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22url%28%23lg-titanlab%29%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2246%22%20height%3D%2246%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.28%29%22%2F%3E%3Cpath%20d%3D%22M10%2014h28l-4%206H27v18h-6V20h-7z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M14%2038h20%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 </head>
 <body>
 <header><div class="nav"><a class="logo" href="#"><span class="mark"><svg viewBox="0 0 48 48" role="img" aria-label="titanlab logo"><defs><linearGradient id="lg-titanlab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#7C2D12"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg-titanlab)"/><rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="rgba(255,255,255,.28)"/><path d="M10 14h28l-4 6H27v18h-6V20h-7z" fill="#fff"/><path d="M14 38h20" stroke="#FDE68A" stroke-width="3.6" stroke-linecap="round"/></svg></span>TitanLab</a>
 <span class="prep">Prep only. Not submission code</span>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></header>
 <div class="scrim" id="scrim"></div>
-<nav class="menu" id="menu" aria-label="Main"><div class="menu-in"><p class="menu-kicker">TitanLab menu</p><a href="#lab">Concept lab <i>&rarr;</i></a><a href="#research">Research <i>&rarr;</i></a><a href="#proof">Proof and limits <i>&rarr;</i></a><a href="#plan">Event plan <i>&rarr;</i></a><p class="menu-note">Prep only. Not submission code. Verify eligibility on the official HackTitan page first.</p></div></nav></header>
+<nav class="menu" id="menu" aria-label="Main" aria-hidden="true"><div class="menu-in"><p class="menu-kicker">TitanLab menu</p><a href="#lab">Concept lab <i>&rarr;</i></a><a href="#research">Research <i>&rarr;</i></a><a href="#proof">Proof and limits <i>&rarr;</i></a><a href="#plan">Event plan <i>&rarr;</i></a><p class="menu-note">Prep only. Not submission code. Verify eligibility on the official HackTitan page first.</p></div></nav>
 <main>
 <div class="hero"><div><div class="eyebrow">HackTitan prep lab</div><h1>Small tools.<br><em>Titan sized</em> demo moments.</h1><p class="lede">Rank six database and DevOps concepts against a rubric you can reweight. Choose with numbers before the HackTitan window opens.</p>
 <div class="icon-orbit" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring orb-ring2"></span>
@@ -57,5 +65,13 @@
 <ul><li>This lab is preparation and research only. It is not a HackTitan entry, not submission code, and must not be submitted or copied into the event repo.</li><li>The scoring engine is real and deterministic, checked by test.mjs in Node. Rankings recompute from your inputs, nothing is hard coded.</li><li>No signup, entry, deployment or spending was done for this lab.</li><li>Eligibility and rubric details were not settled in public listings checked 23 Dec 2026. That uncertainty is stated here on purpose and must be resolved on the official page before building for real.</li></ul>
 <p style="color:var(--muted);line-height:1.65">Test it yourself: open index.html, type a different theme, drag the sliders, tap a preset, click a concept card. Every number on this page comes from scoring.js, and test.mjs checks that engine in Node with fixed cases.</p></div></section>
 </main><footer>TitanLab is a preparation and research tool for HackTitan. It is not an entry, not submission code, and must not be submitted as the event project.</footer>
-<script src="scoring.js?v=professional1"></script><script src="app.js?v=professional1"></script>
+<script>/* Menu close guarantee: every menu link closes the panel before the jump. Idempotent, safe alongside app.js. */
+(function(){var b=document.getElementById("burger"),m=document.getElementById("menu"),s=document.getElementById("scrim");if(!b||!m)return;
+function close(){m.classList.remove("open");b.classList.remove("open");if(s)s.classList.remove("show");document.body.classList.remove("menu-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu");m.setAttribute("aria-hidden","true")}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("#menu a"):null;if(a)close()},true);
+if(s)s.addEventListener("click",close);
+window.addEventListener("hashchange",close);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+close()})();</script>
+<script src="scoring.js?v=menuclose1"></script><script src="app.js?v=menuclose1"></script>
 </body></html>
