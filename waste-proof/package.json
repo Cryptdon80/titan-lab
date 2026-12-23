@@ -1,0 +1,8 @@
+{
+  "name": "wasteproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Campus waste pickup proof map with verified collection receipts and route scoring.",
+  "scripts": { "test": "node tests/core.test.js" },
+  "license": "MIT"
+}

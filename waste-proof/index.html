@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WasteProof. Campus waste pickup proof</title>
+<meta name="description" content="A campus waste map where every collection leaves a verified receipt and every route is scored.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="WasteProof home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M7 6h10l-1.2 13a2 2 0 0 1-2 1.8H10.2a2 2 0 0 1-2-1.8L7 6Z"/><path d="m9.5 12 2 2 3.5-4"/></svg></span>
+    <span>Waste<strong>Proof</strong></span>
+  </a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="#map">Pickup map <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#route">Route score <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#receipts">Receipts <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#proof">Proof and limits <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="kicker">SDG 13 climate action, campus scale</p>
+      <h1>Collected is a claim.<br><em>Prove it.</em></h1>
+      <p class="lede">WasteProof maps every campus bin, scores which ones need a crew today, builds the shortest sensible pickup route, and issues a receipt for each collection that anyone can recheck.</p>
+      <div class="actions">
+        <a class="btn solid" href="#map">Open the pickup map</a>
+        <button class="btn ghost" id="demoBtn" type="button">Run a demo collection</button>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <div class="map-wrap reveal" id="map">
+      <div class="map-plane" id="mapPlane">
+        <svg id="campusMap" viewBox="0 0 100 72" role="img" aria-label="Campus map with bin pins and the pickup route"></svg>
+        <div class="map-tag" id="mapTag">Tap a pin to inspect a bin</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot red"></i>Collect now</span>
+        <span><i class="dot amber"></i>Collect today</span>
+        <span><i class="dot green"></i>Healthy or watch</span>
+        <span><i class="line"></i>Scored route</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="route">
+    <article class="card tilt reveal">
+      <h2><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5"/></svg> Route score</h2>
+      <p class="muted">Nearest neighbour plus 2-opt improvement, run live in your browser on the bins below. Urgent coverage counts more than raw distance.</p>
+      <div class="score-ring"><strong id="routeScore">0</strong><span>route score</span></div>
+      <ul class="facts" id="routeFacts"></ul>
+      <ol class="stops" id="routeStops"></ol>
+      <button class="btn solid wide" id="optimiseBtn" type="button">Rebuild route from urgent bins</button>
+    </article>
+
+    <article class="card reveal">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Bins needing a decision</h2>
+      <div class="filters" role="group" aria-label="Filter bins">
+        <button type="button" data-filter="all" class="on">All bins</button>
+        <button type="button" data-filter="urgent">Urgent only</button>
+        <button type="button" data-filter="food">Food</button>
+        <button type="button" data-filter="plastic">Plastic</button>
+      </div>
+      <div id="binList" class="bin-list"></div>
+    </article>
+
+    <article class="card reveal" id="collectCard">
+      <h2><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="m9 12 2 2 4-4"/></svg> Record a collection</h2>
+      <form id="collectForm">
+        <label>Bin <select id="fBin" required></select></label>
+        <label>Collector <input id="fCollector" value="Campus crew A" required></label>
+        <div class="two">
+          <label>Fill after, percent <input id="fAfter" type="number" min="0" max="100" value="5" required></label>
+          <label>Weight, kg <input id="fKg" type="number" min="0" step="0.1" required></label>
+        </div>
+        <label>Photo note <input id="fNote" placeholder="Example: before and after photos taken at the gate"></label>
+        <button class="btn solid wide" type="submit">Issue verified receipt</button>
+        <p class="muted small">A receipt only verifies when the fill drops and a weight is recorded. Try a fake one and watch it get flagged.</p>
+      </form>
+      <form id="addBinForm" class="add-bin">
+        <h3>Add a bin to the map</h3>
+        <div class="two">
+          <label>Name <input id="aName" placeholder="Library steps" required></label>
+          <label>Stream
+            <select id="aStream"><option>mixed</option><option>plastic</option><option>paper</option><option>food</option><option>glass</option><option>ewaste</option></select>
+          </label>
+        </div>
+        <label>Fill now, percent <input id="aFill" type="range" min="0" max="100" value="70"></label>
+        <button class="btn ghost wide" type="submit">Place bin on map</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="receipts reveal" id="receipts">
+    <div class="section-head">
+      <h2>Collection receipts</h2>
+      <p>Each code is computed from the receipt fields. Edit a field later and the code stops matching.</p>
+    </div>
+    <div id="receiptList" class="receipt-list"></div>
+  </section>
+
+  <section class="proof reveal" id="proof">
+    <h2>Proof of functionality, stated honestly</h2>
+    <div class="proof-grid">
+      <div><h3>What really runs here</h3><ul>
+        <li>Urgency scoring from fill, hours since collection and contamination.</li>
+        <li>Route building with nearest neighbour plus 2-opt, and a coverage aware route score.</li>
+        <li>Receipt codes recomputed on verify, with flags for fake or needless collections.</li>
+        <li>Your bins and receipts persist in this browser with localStorage.</li>
+        <li>Core logic is covered by Node tests in the tests folder.</li>
+      </ul></div>
+      <div><h3>What this prototype does not claim</h3><ul>
+        <li>Seed bins are a sample campus, not live sensor data.</li>
+        <li>CO2e figures use illustrative diversion factors for ranking. They are not audited carbon accounting.</li>
+        <li>The receipt hash is tamper evident, not a cryptographic signature or a photo check.</li>
+        <li>No GPS tracking, crew accounts or server sync yet. Those are the pilot step.</li>
+      </ul></div>
+      <div><h3>Why it fits the theme</h3><ul>
+        <li>SDG 13 climate action: fewer missed bins, fewer wasted trips, more waste diverted with proof.</li>
+        <li>Every claim a campus makes about recycling can point at a receipt.</li>
+        <li>Eligibility and theme wording still need a final check on the official event page before any submission.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+<footer>WasteProof prototype. Built for a campus pilot conversation, not yet a live service.</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

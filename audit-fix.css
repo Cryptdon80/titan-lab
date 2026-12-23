@@ -11,3 +11,5 @@ header{height:60px!important;min-height:60px!important;padding-top:6px!important
 .hero .ghost{color:#fff!important;border:1.5px solid rgba(255,255,255,.8)!important;background:rgba(2,6,23,.55)!important;font-weight:700}
 .hero .pill{display:inline-block!important;width:auto!important;max-width:100%;padding:8px 12px!important;font-size:13px!important;line-height:1.35!important;border-radius:999px!important;background:rgba(2,6,23,.72)!important;color:#f8fafc!important}
 #menu{top:60px!important}
+
+.menu.open{background:#14101f!important}
