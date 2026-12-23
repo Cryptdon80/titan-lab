@@ -1,0 +1,32 @@
+name: Deploy AgeProof super
+on:
+  push:
+    paths: ["ageproof-super.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip exact AgeProof super to age-proof
+        run: |
+          set -e
+          z=ageproof-super.zip
+          [ -f "$z" ] || exit 0
+          rm -rf /tmp/x age-proof
+          mkdir -p /tmp/x
+          unzip -o -q "$z" -d /tmp/x
+          rm "$z"
+          if [ ! -f /tmp/x/index.html ]; then
+            d=$(find /tmp/x -mindepth 1 -maxdepth 1 -type d | head -1)
+            if [ -n "$d" ] && [ -f "$d/index.html" ]; then mv "$d" age-proof; else mkdir age-proof; cp -a /tmp/x/. age-proof/; fi
+          else
+            mkdir age-proof; cp -a /tmp/x/. age-proof/
+          fi
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Deploy AgeProof super exact zip to age-proof" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break || sleep 5; done
