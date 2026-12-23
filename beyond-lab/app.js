@@ -7,9 +7,14 @@ menuBtn.addEventListener("click", () => {
   const open = menu.classList.toggle("open");
   menuBtn.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   menu.setAttribute("aria-hidden", !open);
 });
-menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); menuBtn.classList.remove("open"); }));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  menu.classList.remove("open"); menuBtn.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu");
+  menu.setAttribute("aria-hidden", "true");
+}));
 const ranked = rankConcepts();
 $("topName").textContent = ranked[0].name;
 $("topHours").textContent = fmt(ranked[0].annualHours);
