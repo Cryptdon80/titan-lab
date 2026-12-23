@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-mechanism="landbook">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaitlistLedger. A launch queue that proves who is real.</title>
+<meta name="description" content="Waitlist fairness for community launches with scarce spots. Dedupe, velocity scoring and capped referral boost keep fake signups from jumping the queue.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="WaitlistLedger home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+    Waitlist<span>Ledger</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#queue">Queue</a><a href="#attack">Attack test</a><a href="#how">How scoring works</a><a href="#proof">Proof</a>
+  </nav>
+  <div class="nav-actions">
+    <span class="spots-pill" id="navSpots">50 spots</span>
+    <a class="btn btn-primary btn-sm" href="#queue">Join the demo queue</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <nav aria-label="Menu">
+    <a href="#queue">Queue <span aria-hidden="true">&#8594;</span></a>
+    <a href="#attack">Attack test <span aria-hidden="true">&#8594;</span></a>
+    <a href="#how">How scoring works <span aria-hidden="true">&#8594;</span></a>
+    <a href="#proof">Proof <span aria-hidden="true">&#8594;</span></a>
+  </nav>
+  <p class="menu-note">Built for scarce community spots: volunteer cohorts, nonprofit programs, school clubs and youth project launches.</p>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>For launches where spots are scarce and fairness matters</p>
+      <h1>The queue is only fair if the people in it are <em>real</em>.</h1>
+      <p class="lede">WaitlistLedger dedupes inboxes, scores every signup for farm behaviour, and caps referral boost so nobody buys the front of the line. Held entries get a human review, never a silent delete.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#queue">Try the live queue</a>
+        <button class="btn btn-ghost" id="heroAttack" type="button">Simulate a signup farm</button>
+      </div>
+      <ul class="hero-stats">
+        <li><strong id="statVerified">0</strong><span>verified in queue</span></li>
+        <li><strong id="statHeld">0</strong><span>held for review</span></li>
+        <li><strong id="statReal">100%</strong><span>real share of signups</span></li>
+      </ul>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Queue ticket preview">
+      <div class="ticket-stack" id="ticketStack">
+        <div class="ticket ticket-back" aria-hidden="true"></div>
+        <div class="ticket ticket-mid" aria-hidden="true"></div>
+        <article class="ticket ticket-front">
+          <div class="ticket-top">
+            <span>COMMUNITY LAUNCH</span>
+            <span class="ticket-code" id="heroCode">WL-DEMO</span>
+          </div>
+          <p class="ticket-place">Place <strong id="heroPlace">#1</strong></p>
+          <p class="ticket-name" id="heroName">Ada, first verified signup</p>
+          <div class="ticket-row">
+            <div><span>Status</span><strong class="ok" id="heroStatus">VERIFIED</strong></div>
+            <div><span>Risk score</span><strong id="heroScore">0 / 100</strong></div>
+            <div><span>Referral boost</span><strong id="heroBoost">+0 places</strong></div>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+          <p class="ticket-foot">One inbox, one ticket. Boost is capped twice, so the front cannot be bought.</p>
+          <div class="stamp" aria-hidden="true">REAL</div>
+        </article>
+      </div>
+      <p class="stage-note">Move your pointer over the ticket. It mirrors the front of the live queue below.</p>
+    </div>
+  </section>
+
+  <section class="section" id="queue">
+    <div class="section-head reveal">
+      <p class="eyebrow">Live demo queue</p>
+      <h2>Sign up, then try to cheat your way forward</h2>
+      <p>The demo list is a 50 spot volunteer cohort. Join as yourself, then join again with a plus tagged address, a disposable inbox, or your own referral code. Watch what the ledger does with each attempt.</p>
+    </div>
+
+    <div class="grid">
+      <form class="panel reveal" id="signupForm">
+        <h3><span class="step">1</span>Join the waitlist</h3>
+        <label>Your name<input id="fName" value="Ada" maxlength="40"></label>
+        <label>Email<input id="fEmail" type="email" value="ada@gmail.com" spellcheck="false"></label>
+        <label>Referral code, optional<input id="fRef" placeholder="WL-XXXXXX" spellcheck="false"></label>
+        <input id="fHoneypot" type="text" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
+        <button class="btn btn-primary full" type="submit">Join the queue</button>
+        <div class="quick">
+          <button class="btn btn-ghost btn-sm" id="quickDup" type="button">Try a plus tag duplicate</button>
+          <button class="btn btn-ghost btn-sm" id="quickDisposable" type="button">Try a disposable inbox</button>
+          <button class="btn btn-ghost btn-sm" id="quickSelfRef" type="button">Try self referral</button>
+        </div>
+        <p class="hint" id="signupHint">Every decision explains itself. Score, reasons and queue effect show up in the ledger.</p>
+      </form>
+
+      <div class="panel reveal">
+        <h3><span class="step">2</span>The fair queue</h3>
+        <div class="queue-head"><span>Verified people, in order</span><span id="queueCount"></span></div>
+        <ol class="queue-list" id="queueList"></ol>
+        <div class="wave-row">
+          <label>Invite wave size<input id="waveSize" type="number" value="5" min="1" max="50"></label>
+          <button class="btn btn-primary" id="waveBtn" type="button">Invite next wave</button>
+        </div>
+        <p class="hint">Invite waves only ever take verified people. Held and blocked entries are skipped, and the ledger records the wave.</p>
+      </div>
+
+      <div class="panel reveal">
+        <h3><span class="step">3</span>Ledger and review</h3>
+        <div class="stat-grid" id="statGrid"></div>
+        <h4 class="subhead">Held for human review</h4>
+        <div id="heldList" class="held-list"></div>
+        <h4 class="subhead">Decision ledger</h4>
+        <ol class="ledger" id="ledger"></ol>
+        <div class="ledger-actions">
+          <button class="btn btn-ghost btn-sm" id="verifyBtn" type="button">Verify ledger chain</button>
+          <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">Export queue CSV</button>
+        </div>
+        <span class="verify-out" id="verifyOut"></span>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="section" id="attack">
+    <div class="section-head reveal">
+      <p class="eyebrow">Attack test</p>
+      <h2>One farm, fifty fake signups, zero queue jumps</h2>
+      <p>Referral leaderboards are the classic waitlist exploit: script the form with generated addresses and your own code, and the top of the list fills with one person. Run the simulation and watch the farm get held, blocked and denied referral credit.</p>
+    </div>
+    <div class="attack-panel reveal">
+      <div>
+        <h3>What the farm does</h3>
+        <ul class="plain-list">
+          <li>50 signups in under a minute from one device</li>
+          <li>Disposable and plus tagged inboxes</li>
+          <li>Every signup carries the farmer referral code</li>
+          <li>Forms filled faster than a human can type</li>
+        </ul>
+        <button class="btn btn-danger" id="attackBtn" type="button">Run the farm attack</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo</button>
+      </div>
+      <div class="attack-result" id="attackResult">
+        <p class="attack-empty">No attack run yet. The queue above is seeded with real looking signups so you can see the before and after.</p>
+      </div>
+    </div>
+
+    <div class="panel import-panel reveal">
+      <h3>Import a real list and score it</h3>
+      <p class="hint" style="margin-top:0">Paste CSV rows: email, name, referral code, device id, network id. Rows are scored in your browser only, nothing is uploaded anywhere.</p>
+      <textarea id="csvInput" rows="5" spellcheck="false">email,name,code,device,network
+bola@outlook.com,Bola,,phone-1,home
+chidi@school.edu,Chidi,,lab-pc,library
+promo@mailinator.com,Promo,,bot-7,datacenter</textarea>
+      <button class="btn btn-primary" id="importBtn" type="button">Score these signups</button>
+      <span class="verify-out" id="importOut"></span>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <p class="eyebrow">How scoring works</p>
+      <h2>Every point of risk is explained in plain words</h2>
+      <p>No black box model. Each signup earns a 0 to 100 risk score from named signals, and the reasons travel with the entry so a reviewer can overrule the machine.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span>
+        <h3>One inbox, one identity</h3>
+        <p>Plus tags and Gmail dots collapse to the same person. A duplicate keeps the first place and mints no second ticket.</p>
+      </article>
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <h3>Velocity and device signals</h3>
+        <p>Same device repeats, network clusters, whole list bursts, disposable domains, honeypot hits and inhuman fill speed all add named points.</p>
+      </article>
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5"/></svg></span>
+        <h3>Boost with a fairness ceiling</h3>
+        <p>Referral credit only flows between verified people, is capped in total, and can never overtake more than half the people ahead of you.</p>
+      </article>
+      <article class="card reveal">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+        <h3>Humans get the final word</h3>
+        <p>Scores of 35 to 69 are held for review, 70 plus are blocked. A shared school computer can be released by a person in one click.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="proof">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof of functionality</p>
+      <h2>What is real here, and what is not</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="panel reveal">
+        <h3>Real in this prototype</h3>
+        <ul class="check-list">
+          <li>Dedupe by normalized inbox identity, tested against plus tags and Gmail dots.</li>
+          <li>Velocity scoring across device, network and whole list windows, with named reasons.</li>
+          <li>Referral credit rules: verified to verified only, self referral denied, boost capped twice.</li>
+          <li>Invite waves that skip held and blocked entries, plus human review release.</li>
+          <li>CSV import scoring and CSV export, entirely in the browser.</li>
+          <li>Append only hash chained decision ledger with tamper detection.</li>
+          <li>10 automated tests, run with <code>node --test tests/core.test.js</code>.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Honestly not built yet</h3>
+        <ul class="cross-list">
+          <li>No server, database or email sending. State lives in this page for the demo.</li>
+          <li>Device and network ids are simulated signals. Production needs a fingerprint service and server side rate limits.</li>
+          <li>No double opt in email confirmation yet. That is the next trust layer after scoring.</li>
+          <li>The disposable domain list is a starter set, not the full public blocklist.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint reveal">Built toward the Launchly Project Sprint theme of social impact and community innovation: when a volunteer cohort, club or nonprofit program has 50 spots and 500 hopefuls, the queue itself is a fairness problem. Research sources are listed in RESEARCH.md.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>WaitlistLedger</strong> prototype. Demo data only, scored locally in your browser.</p>
+  <p>Built for Launchly Project Sprint, 27 January to 24 February 2027.</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="audit-fix.js" defer></script></body>
+</html>

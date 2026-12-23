@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-mechanism="godly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayProof. A receipt for your day</title>
+<meta name="description" content="Plan tasks, run focus blocks, attach evidence, and get a hash chained receipt that proves the day happened.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="DayProof home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+    <span>Day<strong>Proof</strong></span>
+  </a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="#today">Today <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#focus">Focus block <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#timeline">Evidence timeline <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#proof">Proof and limits <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="kicker">AI for productivity, with receipts</p>
+      <h1>Busy is a claim.<br><em>Show the day.</em></h1>
+      <p class="lede">DayProof turns a to do list into evidence. Plan the task, run a real focus block, attach one honest line of proof, and the day seals itself into a chained receipt you can send to a teacher, a team or yourself.</p>
+      <div class="actions">
+        <a class="btn solid" href="#today">Build today</a>
+        <button class="btn ghost" id="sampleBtn" type="button">Load a sample day</button>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <aside class="receipt-paper tilt reveal" aria-label="Live day receipt preview">
+      <p class="paper-head">DAY RECEIPT <span id="paperDate"></span></p>
+      <pre id="paperBody"></pre>
+      <div class="paper-actions">
+        <button class="btn dark" id="copyBtn" type="button">Copy receipt</button>
+        <button class="btn ghost dark-ghost" id="verifyBtn" type="button">Verify chain</button>
+      </div>
+      <p class="verify-note" id="verifyNote" role="status"></p>
+    </aside>
+  </section>
+
+  <section class="grid" id="today">
+    <article class="card reveal">
+      <h2><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add a task</h2>
+      <form id="taskForm">
+        <label>Task <input id="tTitle" placeholder="Example: Revise chapter 4 and answer past questions" required></label>
+        <div class="two">
+          <label>Planned focus, minutes <input id="tPlanned" type="number" min="5" max="240" value="25" required></label>
+          <label>Category <input id="tCategory" readonly value="Focus"></label>
+        </div>
+        <p class="muted small" id="categoryHint">Category is suggested by transparent local rules as you type. No model is called and nothing leaves this browser.</p>
+        <button class="btn solid wide" type="submit">Add to today</button>
+      </form>
+      <div class="next-box">
+        <h3>Next best step</h3>
+        <p id="nextStep">Add a task to get a next step.</p>
+      </div>
+    </article>
+
+    <article class="card focus-card reveal" id="focus">
+      <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg> Focus block</h2>
+      <label>Focus on <select id="focusTask"></select></label>
+      <div class="timer" id="timer" aria-live="polite">25:00</div>
+      <div class="timer-bar"><i id="timerBar"></i></div>
+      <div class="timer-actions">
+        <button class="btn solid" id="startBtn" type="button">Start</button>
+        <button class="btn ghost" id="pauseBtn" type="button">Pause</button>
+        <button class="btn ghost" id="finishBtn" type="button">Bank minutes</button>
+      </div>
+      <p class="muted small">Minutes are banked onto the task when you pause or finish, and they feed the proof score. A ticked box with no focus and no evidence scores low on purpose.</p>
+    </article>
+  </section>
+
+  <section class="timeline-wrap reveal" id="timeline">
+    <div class="section-head">
+      <h2>Evidence timeline</h2>
+      <p>Every entry carries the code of the entry before it. Edit history and the chain breaks where you touched it.</p>
+    </div>
+    <ol class="timeline" id="timelineList"></ol>
+  </section>
+
+  <section class="proof reveal" id="proof">
+    <h2>Proof of functionality, stated honestly</h2>
+    <div class="proof-grid">
+      <div><h3>What really runs here</h3><ul>
+        <li>A working focus timer that banks real elapsed minutes onto a task.</li>
+        <li>Proof scoring from completion, evidence quality and focus against plan.</li>
+        <li>A hash chained timeline with one tap verification and a copyable receipt.</li>
+        <li>Category and next step suggestions from transparent local rules, shown with their reasons.</li>
+        <li>Tasks persist in this browser. Core logic is covered by Node tests.</li>
+      </ul></div>
+      <div><h3>What this prototype does not claim</h3><ul>
+        <li>No AI model is called in this build. The rules are local and labelled.</li>
+        <li>Evidence is self reported. DayProof makes it structured and tamper evident, not independently witnessed.</li>
+        <li>The hash chain is not a cryptographic signature and proves order, not truth.</li>
+        <li>No accounts, sync or calendar import yet.</li>
+      </ul></div>
+      <div><h3>Why it is distinct</h3><ul>
+        <li>Most productivity tools count ticks. DayProof grades the proof behind each tick.</li>
+        <li>The receipt is the product: one page a student or freelancer can send as evidence of a day.</li>
+        <li>Cash prize split for this event is unconfirmed, so this build stays conditional until the official rules confirm it.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+<footer>DayProof prototype. Your day stays in this browser until you copy the receipt.</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="audit-fix.js" defer></script></body>
+</html>

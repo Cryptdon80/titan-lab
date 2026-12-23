@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-mechanism="landbook"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgeProof - 90 days of AI work, sealed as you go</title>
+<meta name="description" content="AI project evidence ledger with 90 day milestones and tamper evident proof. Conditional prep for MACHINE AGE, eligibility to verify.">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<div class="grid-bg"></div>
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>AgeProof</a>
+  <span class="cond-pill">Conditional: verify eligibility</span>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav id="menu" class="menu" aria-hidden="true">
+  <a href="#ledger">Ledger <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#add">Add proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#timeline">90 day plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#proof">Proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">MACHINE AGE prep - 1 Jan to 31 Mar 2027 - $10,000 cash across three winners</p>
+    <h1>Ninety days of building.<br><em>Proof for every single day.</em></h1>
+    <p class="lede">AgeProof seals each AI project milestone into a hash chained evidence ledger, scores how complete your proof is, and shows judges exactly what was built, tested and used, and when.</p>
+    <p class="warn">Eligibility note: the official page describes worldwide participation, while some listings say students only. This prototype is conditional prep until that wording is verified with the organizer. No signup has been made.</p>
+    <div class="cta-row"><a class="btn primary" href="#add">Seal a milestone</a><a class="btn ghost" href="#ledger">Inspect the ledger</a></div>
+    <div class="hero-grid">
+      <article class="tilt stat amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><strong id="statScore">-</strong><span>proof completeness score</span></article>
+      <article class="tilt stat cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg><strong id="statEntries">-</strong><span>sealed ledger entries</span></article>
+      <article class="tilt stat lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><strong id="statDay">-</strong><span>latest milestone day of 90</span></article>
+    </div>
+  </section>
+
+  <section id="ledger" class="section reveal">
+    <h2>Evidence ledger</h2><p class="sub">Each entry carries the hash of the one before it. Change any sealed word and verification fails at that exact entry. Try the tamper test.</p>
+    <div class="ledger-actions">
+      <button class="btn primary" id="verifyBtn" type="button">Verify chain</button>
+      <button class="btn ghost" id="tamperBtn" type="button">Run tamper test</button>
+      <button class="btn ghost" id="resetBtn" type="button">Reset sample</button>
+      <span id="verifyMsg" class="msg" role="status"></span>
+    </div>
+    <div id="entries" class="entries"></div>
+  </section>
+
+  <section id="add" class="section reveal">
+    <h2>Seal a new milestone</h2><p class="sub">Add real proof as the 90 days run. The entry is hashed and chained instantly, and the completeness score updates with its gaps.</p>
+    <div class="add-grid">
+      <form id="addForm" class="panel">
+        <label>Day of 90 <output id="oDay">70</output><input type="range" id="inDay" min="1" max="90" value="70"></label>
+        <label>Proof type
+          <select id="inType"><option>Build</option><option>Demo</option><option>Test</option><option>User</option><option>Release</option></select>
+        </label>
+        <label>Milestone title<input id="inTitle" required maxlength="80" placeholder="Second user cohort finished the flow"></label>
+        <label>What it proves<textarea id="inNote" rows="3" maxlength="240" placeholder="Eight users, median task time down from 4 minutes to 90 seconds."></textarea></label>
+        <label>Evidence link<input id="inLink" type="url" placeholder="https://example.com/proof"></label>
+        <button class="btn primary" type="submit">Seal into ledger</button>
+        <button class="btn ghost" id="exportBtn" type="button">Copy proof pack</button>
+        <p id="addMsg" class="msg" role="status"></p>
+      </form>
+      <aside class="panel score-panel">
+        <div class="score-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ring"/></svg><div><strong id="scoreNum">-</strong><span id="scoreGrade">-</span></div></div>
+        <h3>Proof gaps</h3><ul id="gaps"></ul>
+        <h3>Current stage</h3><p id="stage" class="stage"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="timeline" class="section reveal">
+    <h2>The 90 day plan</h2><p class="sub">Five stages across 1 Jan to 31 Mar 2027. Milestones land in the ledger as each stage closes, so the final submission writes itself from sealed proof.</p>
+    <div class="stages">
+      <article class="tilt"><span>Days 1 to 14</span><h3>Problem and prototype</h3><p>Lock one painful workflow. Ship the first working slice and seal the demo.</p></article>
+      <article class="tilt"><span>Days 15 to 35</span><h3>Core system</h3><p>Build the real engine, cover it with tests, seal test proof.</p></article>
+      <article class="tilt"><span>Days 36 to 56</span><h3>Users and tests</h3><p>Real sessions, measured friction, fixes sealed with user proof.</p></article>
+      <article class="tilt"><span>Days 57 to 77</span><h3>Hardening</h3><p>Error states, export, performance and a release candidate.</p></article>
+      <article class="tilt"><span>Days 78 to 90</span><h3>Demo and submission</h3><p>Final demo, proof pack export, submit before 31 Mar.</p></article>
+    </div>
+  </section>
+
+  <section id="proof" class="section reveal">
+    <h2>Proof of functionality</h2>
+    <div class="proof-grid">
+      <article><h3>What works now</h3><ul><li>Hash chained entries sealed in the browser from core.js</li><li>Verification catches edited content and broken links</li><li>Tamper test demonstrates failure at the exact entry</li><li>Completeness score with named gaps</li><li>Proof pack export to clipboard</li><li>Node tests cover chain, tamper and scoring</li></ul></article>
+      <article><h3>What is honest prep</h3><ul><li>Sample entries use example links, clearly seeded for demo</li><li>Hash is a fast fingerprint for tamper evidence, not a blockchain or legal timestamp</li><li>Eligibility is conditional until student wording is verified</li><li>No signup, no deploy, no submission has been made</li></ul></article>
+      <article><h3>Why it fits 90 days</h3><ul><li>Long window rewards sustained, demonstrable progress</li><li>Judges see dated build, test, demo and user proof</li><li>Gaps list turns judging criteria into a checklist</li><li>Final writeup exports from sealed entries</li></ul></article>
+    </div>
+  </section>
+</main>
+<footer>AgeProof conditional prep prototype. Verify eligibility before any registration. No spending, no signup, no submission.</footer>
+<script src="core.js"></script><script src="app.js"></script>
+<script src="audit-fix.js" defer></script></body></html>

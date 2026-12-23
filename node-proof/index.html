@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-mechanism="vortex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeProof - Decentralized AI inference with receipts you can verify</title>
+<meta name="description" content="A marketplace prototype where every AI inference job returns a hash chained receipt anyone can re-verify.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Cpath d='M18 44V20l28 24V20' stroke='%2338f2c2' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="crypto-dash.css"><link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid-floor"></div></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="NodeProof home">
+    <svg viewBox="0 0 64 64" class="brand-mark" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1026"/><path d="M18 44V20l28 24V20" stroke="#38f2c2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>NodeProof</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Primary">
+    <a href="#market">Marketplace</a><a href="#run">Run a job</a><a href="#verify">Verify</a><a href="#ledger">Ledger</a><a href="#how">How it works</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <a href="#market">Marketplace <span aria-hidden="true">&#8594;</span></a>
+  <a href="#run">Run a job <span aria-hidden="true">&#8594;</span></a>
+  <a href="#verify">Verify a receipt <span aria-hidden="true">&#8594;</span></a>
+  <a href="#ledger">Receipt ledger <span aria-hidden="true">&#8594;</span></a>
+  <a href="#how">How it works <span aria-hidden="true">&#8594;</span></a>
+  <a href="#status">Hackathon status <span aria-hidden="true">&#8594;</span></a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Decentralized AI inference proof marketplace</p>
+      <h1>Every AI answer.<br><span class="grad">A receipt you can check.</span></h1>
+      <p class="lede">Pick a GPU node by price, latency, reputation and proof rate. Run inference. Get a hash chained receipt that anyone can re-verify, and challenge if it does not hold.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#run">Run a proof job</a>
+        <a class="btn btn-ghost" href="#market">Browse nodes</a>
+      </div>
+      <dl class="stats">
+        <div><dt id="stat-nodes">6</dt><dd>demo nodes listed</dd></div>
+        <div><dt id="stat-receipts">0</dt><dd>receipts in your ledger</dd></div>
+        <div><dt>SHA-256</dt><dd>real hashing, in your browser</dd></div>
+      </dl>
+      <p class="honest">Honest scope: nodes and escrow are demo data. The inference for sentiment-v1 and embed-lite, the hashing, scoring, Merkle root and verification on this page are real and run locally. No wallet, no chain, no payment is touched.</p>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="scene">
+        <div class="cube" id="cube">
+          <div class="face f-front">PROOF</div><div class="face f-back">NODE</div>
+          <div class="face f-right">HASH</div><div class="face f-left">VERIFY</div>
+          <div class="face f-top">AI</div><div class="face f-bottom">GPU</div>
+        </div>
+        <div class="ring ring-1"></div><div class="ring ring-2"></div>
+        <canvas id="net" width="520" height="420"></canvas>
+      </div>
+      <div class="float-card fc-a"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Receipt sealed</strong><small id="float-hash">run a job to seal one</small></div></div>
+      <div class="float-card fc-b"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V5a4 4 0 018 0v2M9 12h6"/></svg><div><strong>Escrow logic</strong><small>release only if proof holds</small></div></div>
+    </div>
+  </section>
+
+  <section id="market" class="section reveal">
+    <div class="section-head">
+      <div><p class="eyebrow">Marketplace</p><h2>Nodes ranked in the open</h2><p class="sub">Score weights are shown, not hidden. Change what you care about and the ranking moves. Demo listings, real scoring math.</p></div>
+      <div class="controls">
+        <label>Model
+          <select id="model-filter">
+            <option value="">All models</option><option value="sentiment-v1">sentiment-v1 (runs locally)</option>
+            <option value="embed-lite">embed-lite (runs locally)</option><option value="llama-3-8b">llama-3-8b (production)</option>
+            <option value="mistral-7b">mistral-7b (production)</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort"><option value="score">Best score</option><option value="price">Lowest price</option><option value="latency">Lowest latency</option><option value="reputation">Reputation</option></select>
+        </label>
+        <label class="search">Search <input id="search" type="search" placeholder="Lagos, H100, region"></label>
+      </div>
+    </div>
+    <div class="weights" aria-label="Scoring weights">
+      <span>Score = price 30%</span><span>latency 20%</span><span>reputation 25%</span><span>proof rate 25%</span>
+    </div>
+    <div class="cards" id="node-cards"></div>
+    <p class="empty" id="node-empty" hidden>No demo node matches that filter. Clear the search or pick another model.</p>
+  </section>
+
+  <section id="run" class="section split reveal">
+    <div>
+      <p class="eyebrow">Run a job</p><h2>Inference that leaves evidence</h2>
+      <p class="sub">Choose the winning node or pick your own. sentiment-v1 and embed-lite execute here in your browser, so the output in the receipt is the output that was actually produced.</p>
+      <form id="job-form" class="panel">
+        <label>Node <select id="job-node"></select></label>
+        <label>Model
+          <select id="job-model"><option value="sentiment-v1">sentiment-v1</option><option value="embed-lite">embed-lite</option><option value="llama-3-8b">llama-3-8b (not local)</option></select>
+        </label>
+        <label>Prompt <textarea id="job-prompt" rows="4">This verified proof system is fast, trusted and reliable. I love it.</textarea></label>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Run and seal receipt</button>
+          <button class="btn btn-ghost" type="button" id="sample-negative">Try a negative prompt</button>
+        </div>
+        <p class="hint" id="job-hint">Cost estimate uses prompt length divided by 4 as a rough token count. It is an estimate, labelled as one in the receipt.</p>
+      </form>
+    </div>
+    <div class="panel receipt-panel">
+      <div class="panel-head"><h3>Latest receipt</h3><span class="badge" id="receipt-badge">none yet</span></div>
+      <pre id="receipt-out" tabindex="0">Run a job and the sealed receipt will appear here.</pre>
+      <div class="row">
+        <button class="btn btn-small" id="download-receipt" disabled>Download JSON</button>
+        <button class="btn btn-small" id="copy-receipt" disabled>Copy receipt</button>
+        <button class="btn btn-small btn-danger" id="tamper" disabled>Tamper test</button>
+      </div>
+      <p class="verdict" id="tamper-verdict" role="status"></p>
+    </div>
+  </section>
+
+  <section id="verify" class="section split reveal">
+    <div class="panel">
+      <p class="eyebrow">Verify</p><h2>Do not trust. Recompute.</h2>
+      <p class="sub">Paste any NodeProof receipt. The checks below recompute every hash from scratch. Change one character and it fails.</p>
+      <label class="block">Receipt JSON <textarea id="verify-input" rows="9" placeholder="Paste receipt JSON here"></textarea></label>
+      <div class="row"><button class="btn btn-primary" id="verify-btn">Verify receipt</button><button class="btn btn-ghost" id="verify-latest">Use latest receipt</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Verification checks</h3><span class="badge" id="verify-badge">waiting</span></div>
+      <ul class="checks" id="checks"><li>Nothing verified yet.</li></ul>
+    </div>
+  </section>
+
+  <section id="ledger" class="section reveal">
+    <div class="section-head">
+      <div><p class="eyebrow">Receipt ledger</p><h2>One Merkle root for every job</h2><p class="sub">Stored only in this browser tab session storage. In production this root is what you would anchor to Arweave for permanent storage.</p></div>
+      <button class="btn btn-ghost" id="clear-ledger">Clear ledger</button>
+    </div>
+    <div class="panel root-panel"><span>Merkle root</span><code id="merkle-root">-</code></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Job</th><th>Node</th><th>Model</th><th>Output</th><th>Est. cost</th><th>Receipt hash</th><th></th></tr></thead>
+      <tbody id="ledger-body"><tr><td colspan="7">No receipts yet. Run a job above.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="how" class="section reveal">
+    <p class="eyebrow">How it works</p><h2>Built for the decentralized AI stack</h2>
+    <div class="steps">
+      <article class="step tilt"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 11l10-4M7 13l10 4"/></svg><h3>1. Nodes bid in public</h3><p>GPU, region, price, latency, stake and proof rate are listed. Ranking weights are visible and adjustable in code.</p></article>
+      <article class="step tilt"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.5"/></svg><h3>2. Inference runs on the node</h3><p>Production path: dispatch to a Nosana GPU job. Prototype path: two small models run locally so the demo never fakes output.</p></article>
+      <article class="step tilt"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13l2 2 4-4"/></svg><h3>3. Receipt is sealed</h3><p>Prompt hash, model hash, output hash, node, price and nonce are canonicalised and hashed with SHA-256.</p></article>
+      <article class="step tilt"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 8v6a3.5 3.5 0 007 0V8M12 8v6a3.5 3.5 0 007 0V8"/></svg><h3>4. Anyone can challenge</h3><p>Recompute the hashes or re-run a local model. If the proof fails, escrow stays locked in the production design.</p></article>
+    </div>
+    <div class="panel arch">
+      <h3>Production architecture, stated plainly</h3>
+      <p>Nosana for decentralized GPU execution. Arweave for permanent receipt storage. A staking and escrow contract for payment release. None of that is connected in this prototype, and the page does not pretend otherwise. The proof format and verifier are the part built and tested here.</p>
+    </div>
+  </section>
+
+  <section id="status" class="section reveal">
+    <div class="panel status-panel">
+      <p class="eyebrow">Conditional build</p><h2>Hackathon status, checked 23 Dec 2026</h2>
+      <p>The HackerNoon Decentralize AI Hackathon FAQ describes a global competition open to individual developers and early stage startups, with Round 2 running December 2026 through March 2027. No Nigeria exclusion was found on the official FAQ. The prize pool is mostly Nosana compute credits, Arweave storage credits, AR cash prizes, MEXC MX token rewards for eligible and regulated jurisdictions, plus ownership of the DecentralizeAI.tech domain and codebase as the grand prize. That is largely non-cash, and MEXC jurisdiction eligibility for Nigeria was not confirmed on the official pages checked.</p>
+      <p><strong>Label: conditional.</strong> This prototype was built without signup, spending, KYC, deployment or submission, pending a decision on whether credits, tokens and a domain are worth entering for.</p>
+      <p class="sources">Sources: <a href="https://decentralizeai.tech/faq">decentralizeai.tech/faq</a> and <a href="https://hackernoon.com/decentralize-ai-hackathon-first-round-winners-announced">HackerNoon Round 1 winners post</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><span>NodeProof prototype</span><span>Real hashes. Demo nodes. No fake chain.</span></footer>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+<script src="nav-variety.js" data-mech="alchemy" data-cta="Get API key" defer></script>
+<script>window.CRYPTO_DASH={"accent": "#0d9488", "dark": true, "placeholder": "Search nodes, proofs, rewards", "title": "Node console", "sub": "Node proof checks with honest reward limits.", "chips": ["All", "Node", "Proof", "Reward"], "filters": ["Category", "Network", "Status", "Time"], "rail": ["Home", "Nodes", "Proofs", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "Sample", "delta": "labelled", "breakTitle": "Node breakdown", "rows": [["Node seen", "Identity checked", "Sample", "Node", "#38f2c2"], ["Proof valid", "Recomputed locally", "Sample", "Proof", "#22c55e"], ["Reward note", "Token limits stated", "Sample", "Reward", "#f97316"]], "health": 66, "healthLabel": "Proof readiness", "assets": [["Node", "Checked", "sample", "Node", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Proof", "Valid", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Mostly credits and tokens, cash unconfirmed.", "series": [3, 3, 4, 5, 4, 6, 5, 7, 8, 7, 9, 8, 10, 9, 11, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 13, 14, 15, 15]};</script><script src="crypto-dash.js"></script><script src="audit-fix.js" defer></script></body>
+</html>
