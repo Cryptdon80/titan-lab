@@ -5,3 +5,14 @@ header{max-width:100vw}
 header .brand,header a{color:#7c2d12!important}header{background:#fff7e8e6!important;backdrop-filter:blur(8px)}
 
 #menu:not(.open){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+
+header.nav{height:60px!important;min-height:60px!important;padding-top:6px!important;padding-bottom:6px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+#menu{top:68px!important;left:14px!important;right:14px!important;width:auto!important}
+#menu a{color:#fff7ed!important}
+.hero .eyebrow{color:#9a3412!important}
+.hero .lede{color:#44403c!important}
+.cond-pill{color:#7c2d12!important;background:#ffedd5!important;border:1px solid #fdba74!important;font-weight:650}
+.hero h1 span{filter:brightness(.82) saturate(1.2)}
+.hero .warn{color:#7c2d12!important;background:#ffedd5!important;border:1px solid #fdba74!important;font-weight:600}
+.cond-pill{color:#7c2d12!important;background:#ffedd5!important}
