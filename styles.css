@@ -145,3 +145,53 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:32px
 @keyframes cardSway{0%,100%{transform:rotateY(-4deg) rotateX(2deg)}50%{transform:rotateY(4deg) rotateX(-2deg)}}
 @media(max-width:900px){.hero{padding-top:28px}h1{font-size:48px}.lede{font-size:16.5px}.icon-orbit{height:124px}.orb{width:72px;height:88px}.orb-bolt{left:26%}.orb-shield{left:52%}}
 @media(prefers-reduced-motion:reduce){.orb,.orb-ring,.orb-core,.logo .mark,.cta svg,.tile .icon,.card3d{animation:none!important}}
+
+/* Professional polish pass: restrained palette, refined 3D stage */
+:root{--bg:#faf8f5;--ink:#171310;--muted:#5f554b;--faint:#7c7166;--line:rgba(23,19,16,.09);--line2:rgba(23,19,16,.16);--accent:#e4570b;--shadow:0 24px 60px rgba(60,35,15,.14)}
+body{background:linear-gradient(180deg,#fff 0,#faf8f5 520px)}
+body::before{background-size:72px 72px;opacity:.5}
+header{background:rgba(255,255,255,.92)}
+.logo{font-size:18px}.logo .mark{animation:none}
+.burger{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 14px rgba(60,35,15,.08)}
+.hero{padding:64px 0 52px;gap:48px}
+.eyebrow{font-size:11px;letter-spacing:.16em}
+h1{font-size:clamp(44px,6vw,72px);line-height:1.0;letter-spacing:-.04em;font-weight:880;margin:18px 0 16px}
+h1 em{background:linear-gradient(92deg,#e4570b,#c2410c)}
+.lede{font-size:18px;line-height:1.62;max-width:540px}
+/* refined 3D icon stage */
+.icon-orbit{height:176px;margin:28px 0 8px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,#fff,#fdf6ee 70%);box-shadow:0 20px 48px rgba(60,35,15,.10),inset 0 1px 0 #fff;overflow:hidden}
+.icon-orbit::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(23,19,16,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,19,16,.045) 1px,transparent 1px);background-size:36px 36px}
+.orb-ring{width:300px;height:86px;border:1px dashed rgba(228,87,11,.35);top:46%}
+.orb-ring2{width:220px;height:62px;border-color:rgba(23,19,16,.16);top:46%}
+.orb{top:30px;width:72px;height:88px;border-radius:18px;background:linear-gradient(165deg,#fff,#fff8f0);color:var(--ink);border:1px solid rgba(23,19,16,.10);box-shadow:0 18px 32px rgba(60,35,15,.16),0 4px 0 rgba(23,19,16,.06),inset 0 1px 0 #fff;gap:9px}
+.orb svg{width:30px;height:30px;padding:7px;border-radius:11px;box-sizing:content-box;filter:none}
+.orb small{font-size:10px;letter-spacing:.09em;color:#4a4038}
+.orb-db{left:14px;background:linear-gradient(165deg,#fff,#fff4ea)}.orb-db svg{background:linear-gradient(145deg,#f97316,#c2410c)}
+.orb-bolt{left:27.5%;background:linear-gradient(165deg,#fff,#fffaf0)}.orb-bolt svg{background:linear-gradient(145deg,#d97706,#92400e)}
+.orb-shield{left:52%;background:linear-gradient(165deg,#fff,#f2f8fc)}.orb-shield svg{background:linear-gradient(145deg,#0284c7,#075985)}
+.orb-score{right:14px;background:linear-gradient(165deg,#fff,#f6faef)}.orb-score svg{background:linear-gradient(145deg,#65a30d,#3f6212)}
+@keyframes orbFloat{0%,100%{transform:translateY(4px) rotateX(8deg) rotateY(-9deg)}50%{transform:translateY(-11px) rotateX(-6deg) rotateY(9deg)}}
+.orb-floor{position:absolute;left:8%;right:8%;bottom:30px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.20),transparent);filter:blur(3px)}
+.orb-caption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.cta{padding:15px 22px;box-shadow:0 12px 28px rgba(228,87,11,.28)}
+.cta svg{animation:none}
+.ghost{margin-left:0;padding:14px 20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border-top:1px solid var(--line);padding-top:18px;max-width:540px}
+.hero-stats div{padding-right:14px}.hero-stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.hero-stats b{display:block;font-size:20px;letter-spacing:-.02em}
+.hero-stats span{font-size:12px;color:var(--faint);font-weight:700}
+.hero-note{font-size:12.5px;color:var(--faint);margin:12px 0 0;font-weight:650}
+.card3d{border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 #fff;animation:cardSway 7s ease-in-out infinite}
+@keyframes cardSway{0%,100%{transform:rotateY(-2.5deg) rotateX(1.2deg)}50%{transform:rotateY(2.5deg) rotateX(-1.2deg)}}
+.chip3d{box-shadow:0 16px 34px rgba(60,35,15,.16),inset 0 1px 0 #fff}
+.tile,.panel,.concept{box-shadow:0 14px 36px rgba(60,35,15,.07)}
+.tile .icon{animation:iconFloat 4.4s ease-in-out infinite;box-shadow:0 10px 22px rgba(228,87,11,.24),inset 0 1px 0 rgba(255,255,255,.4)}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotateX(6deg) rotateY(-7deg)}50%{transform:translateY(-6px) rotateX(-5deg) rotateY(7deg)}}
+section{padding:52px 0}
+@media(max-width:900px){.hero{padding-top:34px}h1{font-size:46px}.lede{font-size:16.5px}.icon-orbit{height:172px}.orb{width:68px;height:84px;top:28px}.orb-db{left:10px}.orb-score{right:10px}.orb-bolt{left:27%}.orb-shield{left:52%}.cta{flex:1;justify-content:center}.ghost{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.orb,.orb-ring,.card3d,.tile .icon{animation:none!important}}
+h1 em{background:linear-gradient(92deg,#e4570b,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta,.ghost{white-space:nowrap}
+@media(max-width:900px){.cta{font-size:15px;padding:15px 16px}.ghost{font-size:15px;padding:14px 16px}.hero-stats b{font-size:17px}.hero-stats span{font-size:11px}}
+@media(max-width:900px){.cta-row{flex-wrap:nowrap}.cta{flex:1 1 auto}.ghost{flex:0 1 auto}}
