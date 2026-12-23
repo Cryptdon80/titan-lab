@@ -1,0 +1,10 @@
+/* Metafi mechanism: clean white fintech, centred headline, dashboard card, black pill. */
+body{background:#fbfbf8!important;color:#101613!important}
+header,.top{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #e6e8e2!important;backdrop-filter:blur(12px)}
+h1{letter-spacing:-.045em} h1 em{color:#0f7a4d!important}
+.card,.panel,section .box{background:#fff!important;border:1px solid #e3e7df!important;border-radius:20px!important;box-shadow:0 20px 48px rgba(20,60,40,.09)!important}
+.btn.primary,.btn.solid,.action{background:#101613!important;color:#fff!important;border-radius:999px!important}
+input,select,textarea{background:#fff!important;color:#101613!important;border:1px solid #cfd8cf!important;border-radius:12px!important}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-x:hidden} body{overflow-x:hidden}

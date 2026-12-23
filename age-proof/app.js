@@ -2,13 +2,16 @@
 const $ = id => document.getElementById(id);
 let entries = buildChain(SEED);
 const menuBtn = $("menuBtn"), menu = $("menu");
-menuBtn.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
   menuBtn.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", open);
-  menu.setAttribute("aria-hidden", !open);
-});
-menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); menuBtn.classList.remove("open"); }));
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menu.setAttribute("aria-hidden", String(!open));
+}
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 function render(brokenIndex){
   $("entries").innerHTML = entries.map((e,i) => `
     <article class="entry ${i === brokenIndex ? "broken" : ""}">

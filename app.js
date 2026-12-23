@@ -1,8 +1,11 @@
 
 const $=id=>document.getElementById(id);
-const burger=$("burger"),menu=$("menu");
-burger.addEventListener("click",()=>{const open=menu.classList.toggle("open");burger.classList.toggle("open",open);burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Close menu":"Open menu")});
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");burger.classList.remove("open")}));
+const burger=$("burger"),menu=$("menu"),scrim=$("scrim");
+function setMenu(open){menu.classList.toggle("open",open);burger.classList.toggle("open",open);scrim.classList.toggle("show",open);document.body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",String(open));burger.setAttribute("aria-label",open?"Close menu":"Open menu")}
+burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
+scrim.addEventListener("click",()=>setMenu(false));
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
 const tilt=$("tilt");
 if(tilt&&matchMedia("(pointer:fine)").matches){tilt.addEventListener("mousemove",e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateZ(0)`});tilt.addEventListener("mouseleave",()=>tilt.style.transform="")}
 let selected=null,last=null;
