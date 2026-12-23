@@ -72,3 +72,90 @@ const SEED = [
   { day:63, type:"Build", title:"Hardened release", note:"Error states, empty states and export added.", link:"https://example.com/release" }
 ];
 if (typeof module !== "undefined") module.exports = { hashString, createEntry, buildChain, verifyChain, proofScore, milestoneForDay, SEED };
+
+/* Super upgrade 2026-12-23: proof map, health, next actions, pack import/export. */
+const TYPES = ["Build", "Demo", "Test", "User", "Release"];
+const STAGES = [
+  { name: "Problem and prototype", from: 1, to: 14 },
+  { name: "Core system", from: 15, to: 35 },
+  { name: "Users and tests", from: 36, to: 56 },
+  { name: "Hardening", from: 57, to: 77 },
+  { name: "Demo and submission", from: 78, to: 90 }
+];
+function dayMap(entries){
+  const map = Array.from({ length: 90 }, (_, i) => ({ day: i + 1, count: 0, types: [] }));
+  for (const e of entries){
+    const cell = map[Math.min(90, Math.max(1, e.day)) - 1];
+    cell.count++; if (!cell.types.includes(e.type)) cell.types.push(e.type);
+  }
+  return map;
+}
+function coverageStats(entries){
+  const typeCounts = {}; for (const t of TYPES) typeCounts[t] = 0;
+  for (const e of entries) if (typeCounts[e.type] !== undefined) typeCounts[e.type]++;
+  const weeks = new Set(entries.map(e => Math.min(12, Math.floor((e.day - 1) / 7))));
+  const days = entries.map(e => e.day).sort((a, b) => a - b);
+  let longestGap = 0;
+  for (let i = 1; i < days.length; i++) longestGap = Math.max(longestGap, days[i] - days[i - 1]);
+  const stages = STAGES.map(s => ({ ...s, sealed: entries.filter(e => e.day >= s.from && e.day <= s.to).length }));
+  return {
+    typeCounts,
+    missingTypes: TYPES.filter(t => !typeCounts[t]),
+    weeksCovered: weeks.size, weeksTotal: 13,
+    longestGap, lastDay: days.length ? days[days.length - 1] : 0,
+    linked: entries.filter(e => e.link).length,
+    stages
+  };
+}
+function nextActions(entries){
+  const c = coverageStats(entries), s = proofScore(entries), out = [];
+  for (const t of c.missingTypes)
+    out.push({ type: t, title: "Seal your first " + t.toLowerCase() + " proof", detail: "No " + t + " entry in the ledger yet. Judges score what they can open, so link the real thing." });
+  const unlinked = entries.length - c.linked;
+  if (unlinked > 0)
+    out.push({ type: "Build", title: "Add links to " + unlinked + " sealed " + (unlinked === 1 ? "entry" : "entries"), detail: "Entries without evidence links read as claims. Attach the demo, repo, test run or session note." });
+  if (c.longestGap > 14)
+    out.push({ type: "Build", title: "Close the " + c.longestGap + " day proof gap", detail: "A long silent stretch weakens the 90 day story. Seal one dated checkpoint inside it if real work happened then." });
+  const emptyStage = c.stages.find(st => st.sealed === 0 && st.from <= Math.max(c.lastDay, 1));
+  if (emptyStage)
+    out.push({ type: "Demo", title: "Stage with no proof: " + emptyStage.name, detail: "Days " + emptyStage.from + " to " + emptyStage.to + " have nothing sealed. One honest checkpoint beats a perfect story." });
+  if (c.lastDay < 78)
+    out.push({ type: "Release", title: "Plan the day 78 to 90 finish", detail: "Final demo, proof pack export and submission live in stage 5. Book the recording slot before day 78." });
+  if (!out.length)
+    out.push({ type: "User", title: "Proof pack is complete. Get one more user", detail: "Score " + s.score + " with no named gaps. Fresh user proof is the highest value seal left." });
+  return out.slice(0, 4);
+}
+function filterEntries(entries, type, query){
+  const q = String(query || "").trim().toLowerCase();
+  return entries.filter(e =>
+    (!type || type === "All" || e.type === type) &&
+    (!q || (e.title + " " + e.note + " " + e.type + " day " + e.day).toLowerCase().includes(q)));
+}
+function exportPack(entries){
+  const s = proofScore(entries), v = verifyChain(entries);
+  return { app: "AgeProof", version: 2, challenge: "MACHINE AGE prep, 1 Jan to 31 Mar 2027",
+    score: s.score, grade: s.grade, chainValid: v.valid,
+    head: entries.length ? entries[entries.length - 1].hash : null, entries };
+}
+function importPack(text){
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return { ok: false, error: "That file is not valid JSON." }; }
+  const list = Array.isArray(data) ? data : data.entries;
+  if (!Array.isArray(list) || !list.length) return { ok: false, error: "No entries found in that pack." };
+  for (const e of list)
+    if (typeof e.day !== "number" || !e.type || !e.title || !e.hash || !e.prev)
+      return { ok: false, error: "An entry is missing day, type, title or hash." };
+  const v = verifyChain(list);
+  if (!v.valid) return { ok: false, error: "Chain broken at entry " + (v.brokenIndex + 1) + ": " + v.reason + ". Import refused." };
+  return { ok: true, entries: list };
+}
+function judgeDigest(entries){
+  const s = proofScore(entries), c = coverageStats(entries), v = verifyChain(entries);
+  return "AgeProof judge digest (conditional prep, MACHINE AGE 1 Jan to 31 Mar 2027)\n" +
+    "Proof score " + s.score + "/100 (" + s.grade + "). Chain " + (v.valid ? "intact" : "BROKEN") +
+    ". " + entries.length + " sealed entries across " + c.weeksCovered + " of 13 weeks, latest day " + c.lastDay + " of 90.\n" +
+    entries.map((e, i) => (i + 1) + ". Day " + e.day + " [" + e.type + "] " + e.title + " - " + e.note + (e.link ? " " + e.link : "") + " (#" + e.hash.slice(0, 10) + ")").join("\n") +
+    "\nGaps: " + (s.gaps.length ? s.gaps.join("; ") : "none") +
+    "\nNote: sample links are placeholders until real evidence replaces them. Hash is tamper evidence, not a blockchain or legal timestamp.";
+}
+if (typeof module !== "undefined") module.exports = { hashString, createEntry, buildChain, verifyChain, proofScore, milestoneForDay, SEED, TYPES, STAGES, dayMap, coverageStats, nextActions, filterEntries, exportPack, importPack, judgeDigest };

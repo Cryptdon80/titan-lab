@@ -1,6 +1,6 @@
 # Lessons
 
-- Proof collected during the build beats proof reconstructed at the deadline.
-- Tamper evidence needs a live demo, not a claim: the tamper button is the pitch.
-- Eligibility conflicts must be flagged in the product, not buried in notes.
-- A gaps list is more useful than a score alone.
+- One stylesheet owner. Stacked mechanism and burger layers broke contrast and menus across builds.
+- Restore passes must check the rendered page, not just the zip. A dark body under cream header text shipped unseen.
+- Tamper demos must never mutate the saved ledger.
+- Escape sealed text before rendering. Milestone titles are user input.
