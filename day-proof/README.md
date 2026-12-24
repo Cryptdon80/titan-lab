@@ -43,3 +43,13 @@ Open `index.html` in a browser, or serve the folder with any static server. No b
 - `core.js`: pure logic shared by the browser and the tests.
 - `RESEARCH.md`, `CHANGELOG.md`, `IDEAS.md`, `LESSONS.md`: research trail and build notes.
 - `screenshots/`: desktop and mobile captures of this build.
+
+## Super 2026-12-24
+
+- Timebox planner: task lines with minutes become a timed schedule with breaks, finish time and a copyable plan.
+- Proof forecast: planned minutes, expected focus and evidence type grade the block before it happens. Forecast only, not evidence.
+- Menu: single burger, every menu link closes before the jump and stays closed after scrolling to the top, Escape and outside taps close, aria-expanded and aria-hidden stay in sync.
+- Tests: node tests/super.test.mjs covers the new tools, cache busting and page hygiene, alongside the existing core tests.
+
+## Features 2026-12-24
+Bento first screen with live proof score ring, evidence checklist, preset next blocks, export and share. Day proof planner turns tasks into timed blocks, phone receipt preview, JSON export. Sample day labelled sample.

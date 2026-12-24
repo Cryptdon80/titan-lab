@@ -1,0 +1,12 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../light.css',import.meta.url),'utf8');
+assert.ok(html.includes('light.css?v=light1224'));
+assert.ok(!html.includes('orbitstyle.css'));
+assert.ok(html.includes('proof-strip'));
+for(const id of ['today','focus','planner','timeline','super-tools','proof','scoreRing','exportTxt','shareBtn','slotList'])assert.ok(html.includes(`id="${id}"`),id);
+assert.ok(css.includes('--bg:#fffaf2')&&css.includes('--ink:#221a10')&&css.includes('--orange:#f96d00'));
+assert.ok(!css.includes('#050914')&&!css.includes('#17142b'),'no dark ground in light layer');
+assert.ok(!/OrbitSend|Stellar/.test(html+css));
+assert.ok(!html.includes('—'),'no em dash');
+console.log('light tests pass');

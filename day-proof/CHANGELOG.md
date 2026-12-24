@@ -10,3 +10,19 @@
 - Added 9 Node core tests, all passing.
 - Design: dark indigo workspace, warm tilted 3D paper receipt, modern SVG icons, hamburger that becomes an X, menu words with small arrows.
 - No deployment, no submission, no signup and no spending. Build stays conditional until cash and eligibility are confirmed in official rules.
+
+## 2026-12-24 super
+
+Added two deterministic local tools, menu ownership fixes and cache busting (super1224). No deploy, no submission change.
+- 2026-12-24 features: bento score checklist presets export share planner device preview.
+
+## 2026-12-24 orbit style
+- Redesigned in the approved dark navy and orange mechanism: glass header, huge headline, receipt phone visual, feature cards, proof strip.
+- Planner, timeline, evidence, export and proof score kept. Menu links land and close, verified mobile.
+
+## 2026-12-24 light mode
+- DoN rejected the dark version and the earlier violet version. Same mechanism in light: white cream ground, clean glass header, huge headline, light glass phone receipt, feature cards, proof strip, orange accent, dark text.
+- Planner, timeline, evidence, export and proof score kept. Menu links land and close, verified mobile.
+
+## 2026-12-24 gallery redesign
+Light gallery mechanism: huge black and orange wordmark, category chips, numbered live tiles with real screenshots and animated mini screens, 3D tilt, parallax, marquee. Hamburger moved top left, black panel, every link lands and closes. Features kept: planner, timeline, evidence, export, score.
