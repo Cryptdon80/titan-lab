@@ -1,0 +1,32 @@
+name: deploy-beyondlab-white
+on:
+  push:
+    paths: [beyondlab-white.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack exact zip into beyond-lab only
+        run: |
+          set -e
+          test -f beyondlab-white.zip
+          rm -rf /tmp/white && mkdir -p /tmp/white
+          unzip -o -q beyondlab-white.zip -d /tmp/white
+          src=/tmp/white
+          if [ ! -f "$src/index.html" ]; then
+            idx=$(find "$src" -maxdepth 4 -name index.html | sort | head -n 1)
+            test -n "$idx"
+            src=$(dirname "$idx")
+          fi
+          rm -rf beyond-lab && mkdir -p beyond-lab
+          cp -a "$src"/. beyond-lab/
+          rm -f beyondlab-white.zip
+          find beyond-lab -type f | sort
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A beyond-lab beyondlab-white.zip
+          if git diff --cached --quiet; then echo no-change; else git commit -m 'Deploy BeyondLab white to beyond-lab' && git push; fi
