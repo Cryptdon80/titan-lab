@@ -1,0 +1,28 @@
+name: Deploy DayProof white3d
+on:
+  push:
+    paths: ["dayproof-white3d.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack exact zip root into day-proof only
+        run: |
+          set -e
+          rm -rf /tmp/dayproof-white3d
+          mkdir -p /tmp/dayproof-white3d
+          unzip -q dayproof-white3d.zip -d /tmp/dayproof-white3d
+          test -f /tmp/dayproof-white3d/index.html
+          rm -rf day-proof
+          mkdir -p day-proof
+          cp -a /tmp/dayproof-white3d/. day-proof/
+          rm -f dayproof-white3d.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A day-proof dayproof-white3d.zip
+          git commit -m "Deploy DayProof white3d to day-proof" || echo "No changes"
+          git push
