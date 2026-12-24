@@ -107,12 +107,6 @@
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
 
-  function initOrbit(){
-    var h1=document.querySelector(".hero h1, main h1"); if(!h1||document.querySelector(".super-orbit"))return;
-    var row=document.createElement("div");row.className="super-orbit";row.setAttribute("aria-hidden","true");
-    row.innerHTML="<span class=\"super-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z\"/><path d=\"M9 8h6M9 12h6\"/></svg><span>Receipt</span></span><span class=\"super-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l3 2M9 2h6\"/></svg><span>Focus</span></span><span class=\"super-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 12.5l2.5 2.5 4.5-5\"/></svg><span>Proof</span></span>";
-    h1.insertAdjacentElement("afterend",row);
-  }
 
   function val(id){var e=document.getElementById(id);return e?e.value:"";}
   function setOut(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
@@ -145,7 +139,7 @@
   if(typeof module==="object"&&module.exports)module.exports=api;
   root.Super1224=api;
   if(typeof document!=="undefined"){
-    var start=function(){initMenu();initOrbit();initTools();};
+    var start=function(){initMenu();initTools();};
     if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
   }
 })(typeof window!=="undefined"?window:globalThis);

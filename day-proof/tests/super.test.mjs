@@ -12,8 +12,8 @@ assert.equal(f.score,100);
 assert.ok(S.proofForecast({planned:45,bankPct:100,evidence:"none",done:"yes"}).score<70);
 
 const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-assert.ok(html.includes("super.css?v=features1224"),"super css cache bust");
-assert.ok(html.includes("super.js?v=features1224"),"super js cache bust");
+assert.ok(html.includes("styles.css?v=white3d1224"),"white css cache bust");
+assert.ok(html.includes("super.js?v=white3d1224"),"super js cache bust");
 assert.ok(html.includes('id="super-tools"'),"tools section present");
 assert.ok(html.includes('href="#super-tools"'),"menu links to tools");
 assert.ok(!html.includes("\u2014"),"no em dash in page");

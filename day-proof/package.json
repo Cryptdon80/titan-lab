@@ -4,7 +4,7 @@
   "private": true,
   "description": "Productivity receipt tool with task evidence timeline and focus proof.",
   "scripts": {
-    "test": "node tests/core.test.js && node tests/super.test.mjs"
+    "test": "node tests/core.test.js && node tests/super.test.mjs && node tests/features.test.mjs && node tests/white.test.mjs && node tests/white3d.test.mjs"
   },
   "license": "MIT"
 }

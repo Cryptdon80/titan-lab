@@ -1,3 +1,4 @@
+- White 3D: solid shaded receipt cube on first screen, moving planner, timeline and score icons. White clean design and burger kept.
 # Changelog
 
 ## 2026-12-23, prototype 1
@@ -26,3 +27,9 @@ Added two deterministic local tools, menu ownership fixes and cache busting (sup
 
 ## 2026-12-24 gallery redesign
 Light gallery mechanism: huge black and orange wordmark, category chips, numbered live tiles with real screenshots and animated mini screens, 3D tilt, parallax, marquee. Hamburger moved top left, black panel, every link lands and closes. Features kept: planner, timeline, evidence, export, score.
+
+## 24 Dec 2026 tracker style
+Cream page, black header, lime Menu pill top left, My proof outline pill, huge black headline, stats row, white cards lime left edge, black full width menu panel large white links, live tiles subtle 3D. Features kept.
+
+## 24 Dec 2026 white
+Clean white like BeyondLab approved. White page, soft grey cards, blue accent, planner timeline score on first screen, subtle 3D receipt tilt, standard burger top right, menu links land and close. Tracker, gallery, godly and orbit styles dropped. Features kept: planner, timeline, evidence, export, score.
