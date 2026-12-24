@@ -156,3 +156,27 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px clamp(16
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* White mode 2026-12-24 */
+:root{--ink:#101828;--muted:#526071;--bg:#fff;--panel:#fff;--panel2:#f4f7f5;--line:#dfe6e1;--cyan:#087f5b;--pink:#7c3aed}
+body{background:#fff;color:var(--ink)}
+.nav{background:rgba(255,255,255,.92);border-bottom-color:var(--line)}
+.nav-links a{color:#344054}.nav-links a:hover{color:#000}
+.prep-pill{color:#087f5b;border-color:#9fd8bf;background:#ecfdf3}
+.menu-btn{background:#101828}.menu-btn span{background:#fff}
+.menu{background:#fff;box-shadow:-18px 24px 50px rgba(16,24,40,.14)}
+.menu a{color:#101828}.menu a:hover{background:#f4f7f5}
+.eyebrow{color:#087f5b}.lede{color:#475467}
+.btn.primary{background:#b7e33d;color:#101828}.btn.primary:hover{background:#a5d62e}
+.btn.ghost{color:#101828;border-color:#cbd5d1;background:#fff}.btn.ghost:hover{border-color:#101828}
+.stat,.card,.panel,.rank,.proof-grid article{background:#fff;box-shadow:0 10px 28px rgba(16,24,40,.06)}
+.card{color:#101828}.card:hover{border-color:#98a2b3}.card.active{border-color:#087f5b;box-shadow:0 0 0 1px #087f5b}
+.badge{background:#101828;color:#fff}.star{color:#667085}.bar{background:#e4e7ec}
+.preset{border-color:#cbd5d1;color:#101828;background:#fff}.preset.active{background:#101828;color:#fff;border-color:#101828}
+select{background:#fff;color:#101828}.msg{color:#087f5b}
+input[type=range],.check input{accent-color:#087f5b}
+.sens b{color:#101828}.rank .n{background:#b7e33d;color:#101828}
+.duel-card.winner{border-color:#087f5b;box-shadow:0 0 0 1px #087f5b}
+.kill{color:#b42318}
+.stage-chip{box-shadow:0 14px 30px rgba(16,24,40,.18)}
+.plinth{opacity:.55;box-shadow:0 30px 55px rgba(16,24,40,.18)}
