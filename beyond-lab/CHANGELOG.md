@@ -9,3 +9,6 @@
 - Black card stage hero: huge uppercase headline, white pill CTA, three floating 3D concept cards (silver, gradient, black) on a metallic plinth, moving icon tiles.
 - New features: scenario presets, break even adoption, tornado sensitivity, seeded Monte Carlo, weights lab, head to head duel, validation plan with kill criteria, watchlist and checklist saved on device, JSON and CSV export.
 - Burger 40px far right, half page plus menu closes on link tap and Escape.
+
+## 25 Dec 2026 nav fix
+Banned two-row cut-off nav removed. Single following header, links inside menu with icons, menu closes and lands.

@@ -156,6 +156,6 @@ function judgeDigest(entries){
     ". " + entries.length + " sealed entries across " + c.weeksCovered + " of 13 weeks, latest day " + c.lastDay + " of 90.\n" +
     entries.map((e, i) => (i + 1) + ". Day " + e.day + " [" + e.type + "] " + e.title + " - " + e.note + (e.link ? " " + e.link : "") + " (#" + e.hash.slice(0, 10) + ")").join("\n") +
     "\nGaps: " + (s.gaps.length ? s.gaps.join("; ") : "none") +
-    "\nNote: sample links are placeholders until real evidence replaces them. Hash is tamper evidence, not a blockchain or legal timestamp.";
+    "\nNote: sample links show the format. Add your evidence links before sharing. Hash is tamper evidence for the pack.";
 }
 if (typeof module !== "undefined") module.exports = { hashString, createEntry, buildChain, verifyChain, proofScore, milestoneForDay, SEED, TYPES, STAGES, dayMap, coverageStats, nextActions, filterEntries, exportPack, importPack, judgeDigest };

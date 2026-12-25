@@ -11,3 +11,6 @@
 ## 0.1.0 - 2026-12-23
 - Build created: hash chained evidence ledger, verify and tamper test, proof score with gaps, 90 day five stage plan, export, tests and screenshots.
 - 
+
+## 25 Dec 2026 nav fix
+Banned two-row cut-off nav removed. Single following header, links inside menu with icons, menu closes and lands.

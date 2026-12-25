@@ -10,3 +10,6 @@
 - Added 9 Node core tests, all passing.
 - Design: light green campus identity, tilted 3D map plane, animated dashed route, modern SVG icons, hamburger that becomes an X, menu words with small arrows.
 -  Official rules wording is recorded.
+
+## 25 Dec 2026 nav fix
+Banned two-row cut-off nav removed. Single following header, links inside menu with icons, menu closes and lands.

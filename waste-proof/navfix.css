@@ -1,0 +1,14 @@
+
+/* navfix 25 Dec: banned two-row nav removed. Single following header. */
+header{flex-wrap:nowrap!important;position:sticky!important;top:0!important;z-index:90!important}
+header .brand,header .logo{flex:0 1 auto;min-width:0}
+section[id],main [id]{scroll-margin-top:92px}
+.n15-links,.n15-panel,.n15-toggle,.n15-util{display:none!important}
+header .menu a .nf-ic, .menu a .nf-ic{width:20px;height:20px;flex:0 0 auto;color:#15803d}
+.menu a.nf-active{box-shadow:inset 3px 0 0 #15803d}
+@media(max-width:900px){
+ header nav.links,header .links,header .desktop-nav,header .nav-links,header .spots-pill{display:none!important}
+ header .burger,header .menu-btn,header #burger,header #menuBtn{display:flex!important;margin-left:auto!important;flex:0 0 auto!important}
+ header .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+ header .nav-actions .btn{display:none!important}
+}
