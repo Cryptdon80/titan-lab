@@ -1,0 +1,38 @@
+
+/* Burger contrast fix 2026-12-25. navfix.css display:flex row crushed
+   grid stacked burger lines. Restore column, centre, contrast. */
+header{flex-wrap:nowrap!important}
+header .brand{min-width:0}
+.bc-theme{flex:0 0 auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;padding:0;margin-left:10px;position:relative;z-index:95;
+  transition:transform .18s,background .25s,color .25s,border-color .25s}
+.bc-theme:hover{transform:translateY(-1px)}
+.bc-theme svg{width:21px;height:21px;display:block}
+.bc-theme .ic-sun{display:none}
+html[data-theme="dark"] .bc-theme .ic-sun{display:block}
+html[data-theme="dark"] .bc-theme .ic-moon{display:none}
+header #menuBtn{display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  margin-left:10px!important;flex:0 0 auto!important;padding:0!important;position:relative;z-index:95}
+header #menuBtn span{display:block!important;width:20px!important;height:2.5px!important;
+  flex:0 0 auto!important;border-radius:3px!important}
+header #menuBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}
+header #menuBtn.open span:nth-child(2){opacity:0!important}
+header #menuBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
+@media(max-width:900px){.bc-theme{margin-left:auto!important}}
+
+html[data-theme="light"] .bc-theme{background:#fff;color:#101830;border:1px solid #c9d8f5;box-shadow:0 10px 24px rgba(10,22,51,.14)}
+html[data-theme="light"] header #menuBtn{background:#101830!important;border-color:#101830!important}
+html[data-theme="light"] header #menuBtn span{background:#fff!important}
+html[data-theme="dark"]{--ink:#eef2ff;--muted:#a9b8dd;--bg:#070d24;--cream:#141c38;--line:#22315e}
+html[data-theme="dark"] body{background:linear-gradient(160deg,#070d24 42%,#0b1738 78%,#1a1430 130%);color:var(--ink)}
+html[data-theme="dark"] .nav{background:rgba(7,13,36,.94);border-bottom-color:var(--line)}
+html[data-theme="dark"] .brand{color:#eef2ff}
+html[data-theme="dark"] .cond-pill{color:#ffd9a0;background:rgba(255,122,26,.16);border-color:rgba(255,176,32,.5)}
+html[data-theme="dark"] .bc-theme{background:#141c38;color:#fde68a;border:1px solid rgba(253,230,138,.55);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+html[data-theme="dark"] header #menuBtn{background:#eef2ff!important;border-color:#eef2ff!important}
+html[data-theme="dark"] header #menuBtn span{background:#101830!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .empty{background:#0d1734;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:#33477f}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0d1734;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .orbit-chip{background:rgba(20,28,56,.94);color:#eef2ff;border-color:#33477f}

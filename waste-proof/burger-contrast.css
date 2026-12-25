@@ -1,0 +1,41 @@
+
+/* Burger contrast fix 2026-12-25. navfix.css display:flex row crushed
+   grid stacked burger lines. Restore column, centre, contrast. */
+header{flex-wrap:nowrap!important}
+header .brand{min-width:0}
+.bc-theme{flex:0 0 auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;padding:0;margin-left:10px;position:relative;z-index:95;
+  transition:transform .18s,background .25s,color .25s,border-color .25s}
+.bc-theme:hover{transform:translateY(-1px)}
+.bc-theme svg{width:21px;height:21px;display:block}
+.bc-theme .ic-sun{display:none}
+html[data-theme="dark"] .bc-theme .ic-sun{display:block}
+html[data-theme="dark"] .bc-theme .ic-moon{display:none}
+header #burger{display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  margin-left:10px!important;flex:0 0 auto!important;padding:0!important;position:relative;z-index:95}
+header #burger span{display:block!important;width:20px!important;height:2.5px!important;
+  flex:0 0 auto!important;border-radius:3px!important}
+header #burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}
+header #burger[aria-expanded="true"] span:nth-child(2){opacity:0!important}
+header #burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
+@media(max-width:900px){.bc-theme{margin-left:auto!important}}
+
+html[data-theme="light"] .bc-theme{background:#fff;color:#12291c;border:1px solid #cfe3d2;box-shadow:0 10px 24px rgba(18,60,35,.14)}
+html[data-theme="light"] header #burger{background:#fff!important;border-color:#d7e8d8!important}
+html[data-theme="light"] header #burger span{background:#12291c!important}
+html[data-theme="dark"]{--bg:#0a1f14;--ink:#eaffef;--muted:#a7c4b2;--card:#10291b;--line:#1e4630;--green:#4ade80;--shadow:0 24px 50px rgba(0,0,0,.45);
+  --sx-ink:#eaffef;--sx-muted:#a7c4b2;--sx-card:#10291b;--sx-line:rgba(74,222,128,.25);--sx-input:#0d2417}
+html[data-theme="dark"] body{background:radial-gradient(900px 500px at 85% -5%,#14532d,transparent),radial-gradient(700px 420px at -10% 30%,#0f3d2e,transparent),var(--bg);color:var(--ink)}
+html[data-theme="dark"] .top{background:rgba(10,31,20,.9);border-bottom-color:var(--line)}
+html[data-theme="dark"] .brand{color:#eaffef}
+html[data-theme="dark"] .bc-theme{background:#10291b;color:#fde68a;border:1px solid rgba(253,230,138,.55);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+html[data-theme="dark"] header #burger{background:#eaffef!important;border-color:#eaffef!important}
+html[data-theme="dark"] header #burger span{background:#12291c!important}
+html[data-theme="dark"] .menu{background:#10291b;border-color:var(--line)}
+html[data-theme="dark"] .menu a{color:#eaffef}
+html[data-theme="dark"] .menu a:hover{background:#173a26}
+html[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:#2c5c40}
+html[data-theme="dark"] .stats div{background:rgba(16,41,27,.85);border-color:var(--line)}
+html[data-theme="dark"] .score-ring::before{background:#10291b}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0d2417;color:var(--ink);border-color:var(--line)}

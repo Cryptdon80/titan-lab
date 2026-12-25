@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert';
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../burger-contrast.css', import.meta.url), 'utf8');
+const js = readFileSync(new URL('../burger-contrast.js', import.meta.url), 'utf8');
+assert(html.includes('burger-contrast.css?v=burgercontrast20261225'), 'css linked');
+assert(html.includes('burger-contrast.js?v=burgercontrast20261225'), 'js linked');
+assert(html.includes('data-theme="light"'), 'default theme on html');
+assert(css.includes('flex-direction:column!important'), 'burger column restored');
+assert(css.includes('.bc-theme'), 'theme switch styled');
+assert(js.includes('localStorage'), 'theme persisted');
+assert(js.includes('insertBefore(btn, burger)'), 'switch before hamburger');
+assert(!css.includes('\u2014') && !js.includes('\u2014'), 'no em dash');
+console.log('burger-contrast tests pass');

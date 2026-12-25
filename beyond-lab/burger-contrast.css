@@ -1,0 +1,48 @@
+
+/* Burger contrast fix 2026-12-25. navfix.css display:flex row crushed
+   grid stacked burger lines. Restore column, centre, contrast. */
+header{flex-wrap:nowrap!important}
+header .brand{min-width:0}
+.bc-theme{flex:0 0 auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;padding:0;margin-left:10px;position:relative;z-index:95;
+  transition:transform .18s,background .25s,color .25s,border-color .25s}
+.bc-theme:hover{transform:translateY(-1px)}
+.bc-theme svg{width:21px;height:21px;display:block}
+.bc-theme .ic-sun{display:none}
+html[data-theme="dark"] .bc-theme .ic-sun{display:block}
+html[data-theme="dark"] .bc-theme .ic-moon{display:none}
+header #menuBtn{display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  margin-left:10px!important;flex:0 0 auto!important;padding:0!important;position:relative;z-index:95}
+header #menuBtn span{display:block!important;width:20px!important;height:2.5px!important;
+  flex:0 0 auto!important;border-radius:3px!important}
+header #menuBtn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}
+header #menuBtn.open span:nth-child(2){opacity:0!important}
+header #menuBtn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
+@media(max-width:900px){.bc-theme{margin-left:auto!important}}
+
+html[data-theme="light"] .bc-theme{background:#fff;color:#101828;border:1px solid #cbd5d1;box-shadow:0 10px 24px rgba(16,24,40,.12)}
+html[data-theme="light"] header #menuBtn{background:#101828!important;border-color:#101828!important}
+html[data-theme="light"] header #menuBtn span{background:#fff!important}
+html[data-theme="dark"]{--ink:#f4f6fb;--muted:#b8bcc9;--bg:#07080d;--panel:#101116;--panel2:#171923;--line:rgba(255,255,255,.14);--cyan:#22d3ee;--pink:#f0abfc}
+html[data-theme="dark"] body{background:#07080d;color:var(--ink)}
+html[data-theme="dark"] .nav{background:rgba(7,8,13,.92);border-bottom-color:var(--line)}
+html[data-theme="dark"] .brand{color:#f4f6fb}
+html[data-theme="dark"] .nav-links a{color:#e5e7eb}
+html[data-theme="dark"] .build-pill{color:#a5f3fc;border-color:rgba(34,211,238,.4);background:transparent}
+html[data-theme="dark"] .bc-theme{background:#171923;color:#fde68a;border:1px solid rgba(253,230,138,.55);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+html[data-theme="dark"] header #menuBtn{background:#f4f6fb!important;border-color:#f4f6fb!important}
+html[data-theme="dark"] header #menuBtn span{background:#101828!important}
+html[data-theme="dark"] .menu{background:#0b0c10;box-shadow:-18px 24px 50px rgba(0,0,0,.5)}
+html[data-theme="dark"] .menu a{color:#f4f6fb}
+html[data-theme="dark"] .menu a:hover{background:#171923}
+html[data-theme="dark"] .eyebrow{color:#22d3ee}
+html[data-theme="dark"] .lede{color:#e5e7eb}
+html[data-theme="dark"] .btn.ghost{color:#f4f6fb;border-color:rgba(255,255,255,.3);background:transparent}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .rank,html[data-theme="dark"] .proof-grid article{background:var(--panel);box-shadow:none}
+html[data-theme="dark"] .card{color:var(--ink)}
+html[data-theme="dark"] .preset{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .preset.active{background:#f4f6fb;color:#101828;border-color:#f4f6fb}
+html[data-theme="dark"] select,html[data-theme="dark"] input{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .bar{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .duel-card.winner{border-color:#22d3ee}
