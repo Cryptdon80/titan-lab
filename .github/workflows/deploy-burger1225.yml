@@ -1,0 +1,48 @@
+name: Deploy burger contrast 1225
+on:
+  push:
+    paths:
+      - beyondlab-burger-contrast-fix.zip
+      - wasteproof-burger-contrast-fix.zip
+      - ageproof-burger-contrast-fix.zip
+      - nodeproof-burger-contrast-fix.zip
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy only named subfolders
+        run: |
+          set -euo pipefail
+          deploy() {
+            zip="$1"; target="$2"
+            [ -f "$zip" ] || return 0
+            if unzip -Z1 "$zip" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then echo "Unsafe path in $zip"; exit 1; fi
+            tmp=$(mktemp -d)
+            unzip -o "$zip" -d "$tmp"
+            src="$tmp"
+            count=$(find "$tmp" -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$count" -eq 1 ]; then
+              only=$(find "$tmp" -mindepth 1 -maxdepth 1)
+              if [ -d "$only" ] && [ -f "$only/index.html" ]; then src="$only"; fi
+            fi
+            mkdir -p "$target"
+            cp -a "$src"/. "$target"/
+            rm "$zip"
+            echo "Deployed $zip to $target"
+          }
+          deploy beyondlab-burger-contrast-fix.zip beyond-lab
+          deploy wasteproof-burger-contrast-fix.zip waste-proof
+          deploy ageproof-burger-contrast-fix.zip age-proof
+          deploy nodeproof-burger-contrast-fix.zip node-proof
+      - name: Commit only allowed paths
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add beyond-lab waste-proof age-proof node-proof
+          git add -u -- beyondlab-burger-contrast-fix.zip wasteproof-burger-contrast-fix.zip ageproof-burger-contrast-fix.zip nodeproof-burger-contrast-fix.zip
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "Deploy burger contrast and light switch fixes to subfolders"
+          git push
