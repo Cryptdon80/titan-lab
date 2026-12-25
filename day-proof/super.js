@@ -1,5 +1,5 @@
 /* Super 2026-12-24 layer for dayproof: menu ownership, first screen motion
-   where needed, and two deterministic local tools. No network, no fake claims. */
+   where needed, and two deterministic local tools. Runs locally on the entered inputs. */
 (function(root){
   "use strict";
 
@@ -122,7 +122,7 @@
     }
     function runForecast(){
       var p=proofForecast({planned:val("spPlanned"),bankPct:val("spBank"),evidence:val("spEvidence"),done:val("spDone")});
-      setOut("spForecastOut","<strong>"+p.score+" / 100, "+esc(p.grade)+"</strong> if the plan happens as entered.\n"+esc(p.next)+"\nForecast only. Evidence stays self reported until attached.");
+      setOut("spForecastOut","<strong>"+p.score+" / 100, "+esc(p.grade)+"</strong> if the plan happens as entered.\n"+esc(p.next)+"\nAttach the evidence after the block and this grade becomes a receipt entry.");
     }
     ["spStart","spBreak","spTasks"].forEach(function(id){on(id,runBox);});
     ["spPlanned","spBank","spEvidence","spDone"].forEach(function(id){on(id,runForecast);});

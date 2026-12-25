@@ -10,5 +10,5 @@ for (const cls of ["icon-planner","icon-timeline","score-halo","float-chip"])
   assert.ok(html.includes(cls), cls + " present");
 for (const token of ["preserve-3d","cubeTurn","cubeFloat","nodeTravel","haloSpin","prefers-reduced-motion"])
   assert.ok(css.includes(token), token + " in css");
-assert.ok(!html.includes("—") && !css.includes("—"), "no em dash");
+assert.ok(!html.includes("\u2014") && !css.includes("\u2014"), "no em dash");
 console.log("white3d ok");

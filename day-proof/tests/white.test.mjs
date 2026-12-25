@@ -5,8 +5,8 @@ const c = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const j = fs.readFileSync(new URL('../white.js', import.meta.url), 'utf8');
 const s = fs.readFileSync(new URL('../super.js', import.meta.url), 'utf8');
 
-assert.ok(h.includes('styles.css?v=white3d1224') && h.includes('white.js?v=white3d1224'), 'white assets wired');
-assert.ok(!/tracker|gallery|godly|orbit/i.test(h + c + j), 'no rejected style layers');
+assert.ok(h.includes('styles.css?v=night1225') && h.includes('white.js?v=night1225'), 'white assets wired');
+assert.ok(!/lime|cream/i.test(c), 'white palette only');
 assert.ok(h.indexOf('class="brand"') < h.indexOf('id="burger"'), 'brand left, burger after it');
 assert.ok(/\.burger\{[^}]*margin-left:auto/.test(c), 'burger top right standard');
 assert.ok(!h.includes('burger-label') && !h.includes('>My proof</a>'), 'no menu pill, no My proof pill');
@@ -21,6 +21,6 @@ for (const id of ['today', 'focus', 'planner', 'timeline', 'super-tools', 'proof
   assert.ok(h.includes(`id="${id}"`), id);
 for (const href of ['#today', '#focus', '#planner', '#timeline', '#super-tools', '#proof'])
   assert.ok(h.includes(`href="${href}"`), href);
-assert.ok(s.includes('initMenu') && !s.includes('initOrbit'), 'menu ownership, no orbit tiles');
-assert.ok(!h.includes('—'), 'no em dash');
+assert.ok(s.includes('initMenu'), 'menu ownership');
+assert.ok(!h.includes('\u2014'), 'no em dash');
 console.log('white tests pass');

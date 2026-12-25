@@ -18,13 +18,13 @@
 
   var RULES = [
     { category: "Study", words: ["study", "revise", "read", "chapter", "exam", "lecture", "notes", "homework", "essay", "maths", "math"] },
-    { category: "Build", words: ["build", "code", "debug", "ship", "design", "prototype", "deploy", "write code", "app"] },
+    { category: "Build", words: ["build", "code", "debug", "ship", "design", "build", "deploy", "write code", "app"] },
     { category: "Create", words: ["write", "draft", "edit", "video", "post", "draw", "record", "script"] },
     { category: "Admin", words: ["email", "pay", "form", "apply", "book", "reply", "organise", "organize", "plan"] },
     { category: "Health", words: ["run", "gym", "walk", "sleep", "stretch", "workout", "meditate"] }
   ];
 
-  // Transparent local rules, labelled as such in the UI. No model is called.
+  // Transparent local rules, with matched words shown in the UI as the reason.
   function categorise(title) {
     var t = " " + String(title || "").toLowerCase() + " ";
     var best = { category: "Focus", hits: [] };

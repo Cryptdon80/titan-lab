@@ -1,5 +1,5 @@
 /* DayProof white layer: first screen mini planner and timeline sync,
-   plus a subtle receipt tilt. No network, no fake claims. */
+   plus a subtle receipt tilt. Runs locally on the saved tasks. */
 (function () {
   "use strict";
   function tasks() {
@@ -47,7 +47,7 @@
     /* Gentle idle tilt so the 3D reads on touch screens too. */
     var t0 = Date.now();
     (function idle() {
-      if (!card.matches(":hover")) {
+      if (!document.hidden && card.getBoundingClientRect().bottom > 0 && !card.matches(":hover")) {
         var s = (Date.now() - t0) / 1000;
         apply(Math.sin(s * 0.7) * 1.4, Math.cos(s * 0.55) * 2.2);
       }

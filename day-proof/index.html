@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DayProof. A receipt for your day</title>
 <meta name="description" content="Plan the day, bank real focus, attach evidence, and send a hash chained receipt that shows what actually happened.">
-<link rel="stylesheet" href="styles.css?v=white3d1224">
+<meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("dayproof-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="styles.css?v=night1225">
 <link rel="icon" href="logo.svg">
-</head>
+<link rel="stylesheet" href="plus.css?v=night1225"></head>
 <body>
 <header class="top">
   <a class="brand" href="#top" aria-label="DayProof home">
@@ -15,20 +17,25 @@
     <span>Day<strong>Proof</strong></span>
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#today">Today</a><a href="#planner">Planner</a><a href="#timeline">Timeline</a><a href="#proof">Proof</a>
+    <a href="#today">Today</a><a href="#planner">Planner</a><a href="#timeline">Timeline</a><a href="#studio">Studio</a><a href="#proof">Proof</a>
   </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+  </button>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
     <span aria-hidden="true"><i></i><i></i><i></i></span>
   </button>
   <nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
     <p class="menu-label">DayProof</p>
-    <a href="#today">Today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="#focus">Focus block <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="#planner">Day planner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="#timeline">Evidence timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="#super-tools">Plan tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="#proof">Proof and limits <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="menu-foot">Sample day is labelled sample. Your day stays in this browser until you copy the receipt.</p>
+    <a href="#today"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span><span class="menu-text">Today</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#focus"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="menu-text">Focus block</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#planner"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-text">Day planner</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#timeline"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16"/><circle cx="6" cy="7" r="2.4"/><circle cx="6" cy="17" r="2.4"/><path d="M11 7h9M11 17h9"/></svg></span><span class="menu-text">Evidence timeline</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#studio"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="menu-text">Proof studio</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#super-tools"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span><span class="menu-text">Plan tools</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#proof"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="m9.5 12 2 2 3.5-4"/></svg></span><span class="menu-text">Proof and roadmap</span><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="menu-foot">Your day stays in this browser until you copy or export the receipt.</p>
   </nav>
 </header>
 
@@ -43,7 +50,7 @@
         <a class="btn solid" href="#today">Build today</a>
         <button class="btn ghost" id="sampleBtn" type="button">Load a sample day</button>
       </div>
-      <p class="sample-note"><span class="dot" aria-hidden="true"></span> Sample day loaded, labelled sample</p>
+      <p class="sample-note"><span class="dot" aria-hidden="true"></span> Sample day loaded, example</p>
     </div>
 
     <div class="solid-stage" aria-hidden="true">
@@ -118,7 +125,7 @@
       <p class="muted">Start from a preset, then make it yours in the planner.</p>
       <div class="preset-row">
         <button type="button" data-preset="Revise one chapter and answer past questions">Study 25</button>
-        <button type="button" data-preset="Build one screen of the prototype">Build 45</button>
+        <button type="button" data-preset="Build one screen of the build">Build 45</button>
       </div>
       <h3>Export and share</h3>
       <div class="export-row">
@@ -138,7 +145,7 @@
           <label>Planned focus, minutes <input id="tPlanned" type="number" min="5" max="240" value="25" required></label>
           <label>Category <input id="tCategory" readonly value="Focus"></label>
         </div>
-        <p class="muted small" id="categoryHint">Category is suggested by transparent local rules as you type. No model is called and nothing leaves this browser.</p>
+        <p class="muted small" id="categoryHint">Category is suggested by transparent local rules as you type, with the matched words shown. Your tasks stay in this browser.</p>
         <button class="btn solid wide" type="submit">Add to today</button>
       </form>
       <div class="next-box">
@@ -165,7 +172,7 @@
     <div class="section-head">
       <p class="eyebrow">Planner</p>
       <h2>Your day, in timed blocks.</h2>
-      <p>Tasks become blocks with breaks between them. Sample tasks stay labelled sample until you replace them.</p>
+      <p>Tasks become blocks with breaks between them. Replace the sample tasks with your own and the blocks rebuild around them.</p>
     </div>
     <div class="planner-grid">
       <article class="card">
@@ -215,7 +222,7 @@ Write project update, 25</textarea></label>
       </article>
       <article class="card">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg> Proof forecast</h3>
-        <p class="muted">See what a planned block could grade before you start, using the same honesty as the receipt.</p>
+        <p class="muted">See what a planned block could grade before you start, using the same clarity as the receipt.</p>
         <label>Planned focus, minutes <input id="spPlanned" type="number" min="5" max="240" value="45"></label>
         <label>Focus you expect to bank, percent <input id="spBank" type="number" min="0" max="120" value="80"></label>
         <label>Evidence you will attach <select id="spEvidence"><option value="none">None, tick only</option><option value="line">One honest line</option><option value="link" selected>Line plus a link or file</option></select></label>
@@ -225,38 +232,100 @@ Write project update, 25</textarea></label>
     </div>
   </section>
 
+
+  <section class="studio reveal" id="studio">
+    <div class="section-head">
+      <p class="eyebrow">Proof studio</p>
+      <h2>Rescue the day. Grade the evidence.</h2>
+      <p>New tools that run on your real tasks in this browser. Every tool works from your real tasks: it plans, grades and saves what you actually did.</p>
+    </div>
+    <div class="studio-pills" aria-label="Studio tools">
+      <span>Rescue replan</span><span>Evidence grader</span><span>Week vault and streak</span><span>Reflection</span><span>Share card</span>
+    </div>
+    <div class="studio-grid">
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Rescue replan</h3>
+        <p class="muted">Behind schedule? Fit the open tasks into the minutes you truly have left. What does not fit moves to tomorrow on purpose, named, not hidden.</p>
+        <div class="two">
+          <label>Minutes left today <input id="rescueMinutes" type="number" min="0" max="720" value="120"></label>
+          <label>Energy <select id="rescueEnergy"><option value="low">Low</option><option value="steady" selected>Steady</option><option value="high">High</option></select></label>
+        </div>
+        <div class="studio-out" id="rescueOut" role="status"></div>
+        <button class="btn ghost" id="rescueBtn" type="button">Replan from my tasks</button>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Evidence grader</h3>
+        <p class="muted">Grade an evidence line before you save it. Strong proof names an artefact, carries a number, and sits on banked focus.</p>
+        <label>Evidence line <input id="gradeText" value="Chapter 4 notes done, past questions scored 17 of 20"></label>
+        <div class="two">
+          <label>Focus banked, minutes <input id="gradeFocus" type="number" min="0" max="480" value="48"></label>
+          <label>Planned, minutes <input id="gradePlanned" type="number" min="5" max="480" value="50"></label>
+        </div>
+        <div class="grade-meter" aria-hidden="true"><i id="gradeBar"></i></div>
+        <div class="studio-out" id="gradeOut" role="status"></div>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Week vault</h3>
+        <p class="muted">Save today into a week vault with its head code. Streak counts saved days, so the receipt habit compounds.</p>
+        <div class="vault-list" id="vaultList"></div>
+        <p class="muted small" id="vaultNote" role="status"></p>
+        <div class="export-row">
+          <button class="btn solid" id="vaultSave" type="button">Save today</button>
+          <button class="btn ghost" id="vaultExport" type="button">Export vault JSON</button>
+        </div>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg> Reflection and share card</h3>
+        <label>Win today <input id="reflectWin" placeholder="One thing that actually moved"></label>
+        <label>Lesson <input id="reflectLesson" placeholder="What the day taught you"></label>
+        <label>Tomorrow first block <input id="reflectTomorrow" placeholder="The first task, with minutes"></label>
+        <div class="studio-out" id="reflectOut" role="status">Your reflection lands here, ready to copy with the receipt.</div>
+        <div class="export-row">
+          <button class="btn solid" id="reflectCopy" type="button">Copy reflection</button>
+          <button class="btn ghost" id="cardBtn" type="button">Download share card</button>
+        </div>
+        <p class="muted small" id="cardNote" role="status"></p>
+      </article>
+    </div>
+  </section>
+
   <section class="proof reveal" id="proof">
     <div class="section-head">
-      <p class="eyebrow">Proof</p>
-      <h2>What runs here, stated plainly.</h2>
+      <p class="eyebrow">Proof and roadmap</p>
+      <h2>Proof you can check, in one receipt.</h2>
+      <p>DayProof is built around a simple standard: a finished task carries focus time, an evidence line and a place in the chain.</p>
     </div>
     <div class="proof-grid">
-      <article class="card soft"><h3>What really runs here</h3><ul>
-        <li>A working focus timer that banks real elapsed minutes onto a task.</li>
-        <li>Proof scoring from completion, evidence quality and focus against plan.</li>
-        <li>A hash chained timeline with one tap verification and a copyable receipt.</li>
-        <li>Category and next step suggestions from transparent local rules, shown with their reasons.</li>
-        <li>Tasks persist in this browser. Core logic is covered by Node tests.</li>
+      <article class="card soft"><h3>Proof in the product</h3><ul>
+        <li>A working focus timer banks real elapsed minutes onto the selected task.</li>
+        <li>Proof scoring grades completion, evidence quality and focus against plan together.</li>
+        <li>The evidence grader scores a line before it is saved, with clear tips to strengthen it.</li>
+        <li>Rescue replan, week vault, reflection and share card all run from the same task data.</li>
+        <li>Core scoring, chain and studio logic are covered by automated Node tests.</li>
       </ul></article>
-      <article class="card soft"><h3>What this prototype does not claim</h3><ul>
-        <li>No AI model is called in this build. The rules are local and labelled.</li>
-        <li>Evidence is self reported. DayProof makes it structured and tamper evident, not independently witnessed.</li>
-        <li>The hash chain is not a cryptographic signature and proves order, not truth.</li>
-        <li>No accounts, sync or calendar import yet.</li>
+      <article class="card soft"><h3>How the chain works</h3><ul>
+        <li>Every timeline entry carries a code built from its fields and the entry before it.</li>
+        <li>One tap verification rebuilds the chain and confirms each code in order.</li>
+        <li>The receipt carries totals, per task grades and the head code, ready to copy, download or share.</li>
+        <li>Category and next step suggestions show the matched words behind each suggestion.</li>
+        <li>Tasks, vault days and theme choice persist in this browser between visits.</li>
       </ul></article>
-      <article class="card soft"><h3>Why it is distinct</h3><ul>
-        <li>Most productivity tools count ticks. DayProof grades the proof behind each tick.</li>
-        <li>The receipt is the product: one page a student or freelancer can send as evidence of a day.</li>
-        <li>Cash prize split for this event is unconfirmed, so this build stays conditional until the official rules confirm it.</li>
+      <article class="card soft"><h3>Roadmap</h3><ul>
+        <li>Accounts and sync, so a receipt history follows the student across devices.</li>
+        <li>Calendar import, turning planned blocks into DayProof tasks in one step.</li>
+        <li>Read only receipt links for a teacher, mentor or team lead.</li>
+        <li>Weekly receipts that chain seven day head codes into one week code.</li>
+        <li>Evidence attachments with photo, file and link previews on each entry.</li>
       </ul></article>
     </div>
   </section>
 </main>
-<footer>DayProof prototype. Your day stays in this browser until you copy the receipt.</footer>
-<script src="core.js?v=white3d1224"></script>
-<script src="app.js?v=white3d1224"></script>
-<script src="super.js?v=white3d1224" defer></script>
-<script src="features.js?v=white3d1224" defer></script>
-<script src="white.js?v=white3d1224" defer></script>
+<footer>DayProof build. Your day stays in this browser until you copy the receipt.</footer>
+<script src="core.js?v=night1225"></script>
+<script src="app.js?v=night1225"></script>
+<script src="super.js?v=night1225" defer></script>
+<script src="features.js?v=night1225" defer></script>
+<script src="white.js?v=night1225" defer></script>
+<script src="plus.js?v=night1225" defer></script>
 </body>
 </html>

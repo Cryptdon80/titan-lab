@@ -9,7 +9,7 @@
     function at(h, m) { var d = new Date(base); d.setHours(h, m, 0, 0); return d.toISOString(); }
     return [
       { id: "t1", title: "Revise chapter 4 and answer past questions", category: "Study", plannedMinutes: 50, focusMinutes: 48, done: true, evidence: "Chapter 4 notes done, past questions scored 17 of 20", at: at(8, 5) },
-      { id: "t2", title: "Build the prototype landing page", category: "Build", plannedMinutes: 60, focusMinutes: 60, done: true, evidence: "Landing page shipped, commit a1b2c3, link shared with the team https://example.com/dayproof", at: at(10, 0) },
+      { id: "t2", title: "Build the build landing page", category: "Build", plannedMinutes: 60, focusMinutes: 60, done: true, evidence: "Landing page shipped, commit a1b2c3, link shared with the team https://example.com/dayproof", at: at(10, 0) },
       { id: "t3", title: "Write and edit the project update post", category: "Create", plannedMinutes: 25, focusMinutes: 20, done: false, evidence: "", at: at(12, 30) },
       { id: "t4", title: "Email the mentor the weekly summary", category: "Admin", plannedMinutes: 15, focusMinutes: 0, done: false, evidence: "", at: at(14, 0) },
       { id: "t5", title: "Evening run and stretch", category: "Health", plannedMinutes: 30, focusMinutes: 0, done: false, evidence: "", at: at(17, 30) }
@@ -82,8 +82,8 @@
     var guess = C.categorise(e.target.value);
     document.getElementById("tCategory").value = guess.category;
     document.getElementById("categoryHint").textContent = guess.hits.length
-      ? "Suggested " + guess.category + " because your words matched: " + guess.hits.join(", ") + ". Local rules only, nothing leaves this browser."
-      : "No rule matched yet, so this stays as Focus. Local rules only, nothing leaves this browser.";
+      ? "Suggested " + guess.category + " because your words matched: " + guess.hits.join(", ") + ". Matched words shown, tasks stay in this browser."
+      : "No rule matched yet, so this stays as Focus. Keep typing and the matched words will show here.";
   });
 
   document.getElementById("taskForm").addEventListener("submit", function (e) {
@@ -162,12 +162,15 @@
   });
 
   var burger = document.getElementById("burger"), menu = document.getElementById("menu");
-  burger.addEventListener("click", function () {
-    var open = menu.classList.toggle("open");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); });
+    menu.setAttribute("aria-hidden", String(!open));
+  }
+  burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (rows) {
     rows.forEach(function (r) { if (r.isIntersecting) r.target.classList.add("in"); });

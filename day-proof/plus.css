@@ -1,0 +1,140 @@
+/* DayProof plus 25 Dec: following header fix and proof studio.
+   Root cause of the stuck header: body overflow-x:hidden creates a scroll
+   container that breaks position:sticky on the header in mobile browsers.
+   Fix: overflow-x:clip plus a fixed header, so logo and burger follow. */
+html,body{overflow-x:clip}
+body{padding-top:62px}
+header.top{position:fixed;top:0;left:0;right:0;z-index:999;min-height:62px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);transition:min-height .25s,box-shadow .25s,background .25s}
+header.top.scrolled{min-height:54px;background:rgba(255,255,255,.97);
+  box-shadow:0 12px 32px rgba(16,24,40,.12)}
+header.top.scrolled .mark,header.top.scrolled .mark svg{width:30px;height:30px}
+header.top .brand{flex:0 0 auto}
+header.top .burger{display:grid!important;flex:0 0 auto;position:relative;z-index:1001}
+.scroll-progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;
+  background:linear-gradient(90deg,#2f6bff,#7aa5ff);border-radius:0 99px 99px 0;
+  transition:width .12s linear;pointer-events:none}
+.menu{top:62px;z-index:998}
+header.top.scrolled .menu{top:54px;max-height:calc(100dvh - 54px)}
+section[id],article[id]{scroll-margin-top:76px}
+html{scroll-padding-top:76px}
+.nav-links a.active{color:var(--blue)}
+.nav-links a{position:relative;padding:6px 2px}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:99px;background:var(--blue)}
+.back-top{position:fixed;right:16px;bottom:18px;z-index:997;width:46px;height:46px;border:0;border-radius:999px;
+  background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 16px 34px rgba(16,24,40,.28);opacity:0;transform:translateY(14px);pointer-events:none;transition:.25s}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+.back-top svg{width:20px;height:20px}
+
+/* Proof studio */
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.studio-out{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:15px;line-height:1.65;font-size:14.5px;margin:14px 0;min-height:64px}
+.studio-out b{color:var(--blue-dark)}
+.vault-list{display:grid;gap:9px;margin:12px 0}
+.vault-item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--soft);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.vault-item b{font-variant-numeric:tabular-nums}
+.grade-meter{height:10px;border-radius:99px;background:var(--soft2);overflow:hidden;margin:12px 0 6px}
+.grade-meter i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#7aa5ff,var(--blue));transition:width .45s cubic-bezier(.6,0,.2,1)}
+.studio-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.studio-pills span{background:var(--blue-soft);color:var(--blue-dark);font-size:12.5px;font-weight:800;
+  padding:7px 12px;border-radius:999px}
+@media(max-width:900px){.studio-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  body{padding-top:58px}
+  header.top{min-height:58px;padding:8px 14px}
+  header.top.scrolled{min-height:52px}
+  .menu{top:58px}
+  header.top.scrolled .menu{top:52px}
+  .brand{font-size:18px}
+  .back-top{right:12px;bottom:14px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  header.top,.scroll-progress,.back-top,.grade-meter i{transition:none}
+}
+
+/* Theme switch: sits before the burger, burger stays rightmost.
+   Single header row at every width, nav links yield first. */
+header.top{flex-wrap:nowrap}
+header.top .nav-links{min-width:0;overflow:hidden}
+.theme-toggle{margin-left:auto;flex:0 0 auto;width:42px;height:42px;border:1px solid var(--line);
+  border-radius:999px;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;
+  transition:transform .2s,background .2s,border-color .2s}
+.theme-toggle:hover{transform:translateY(-1px);border-color:#b9cdf5}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+header.top .burger{margin-left:0}
+
+/* Menu: distinct modern icon per link, label, arrow */
+.menu a{justify-content:flex-start}
+.menu-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#eef4ff,#dbe8ff);color:var(--blue);
+  box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(29,92,255,.13)}
+.menu-ico svg{width:20px;height:20px}
+.menu-text{flex:1 1 auto;min-width:0}
+.menu a .menu-arrow{width:19px;height:19px;color:var(--blue);flex:0 0 auto;transition:transform .2s}
+.menu a:hover .menu-arrow{transform:translateX(3px)}
+
+/* Dark mode: same white design system, deep navy ground, readable text.
+   Every surface, input and chip is remapped, cube keeps its solid shading. */
+html[data-theme="dark"]{
+  --ink:#f2f6ff;--muted:#b8c4da;--faint:#9fb0ca;
+  --bg:#0a1120;--soft:#111c31;--soft2:#182642;--line:#26365a;
+  --blue:#6f9bff;--blue-dark:#a9c2ff;--blue-soft:#16294f;
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] header.top{background:rgba(10,17,32,.92)}
+html[data-theme="dark"] header.top.scrolled{background:rgba(10,17,32,.97);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+html[data-theme="dark"] .nav-links a{color:#c9d6f2}
+html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a.active{color:var(--blue)}
+html[data-theme="dark"] .burger{background:#f2f6ff}
+html[data-theme="dark"] .burger i{background:#0a1120}
+html[data-theme="dark"] .back-top{background:#f2f6ff;color:#0a1120}
+html[data-theme="dark"] .menu{background:#0d1730;border-color:var(--line);box-shadow:-18px 24px 50px rgba(0,0,0,.5)}
+html[data-theme="dark"] .menu a:hover{background:var(--soft)}
+html[data-theme="dark"] .menu-ico{background:linear-gradient(145deg,#1a2c52,#132341);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="dark"] .lede{color:#c9d6f2}
+html[data-theme="dark"] .btn{background:var(--soft);color:var(--ink)}
+html[data-theme="dark"] .btn.solid{background:#2f6bff;color:#fff}
+html[data-theme="dark"] .btn.solid:hover{background:#1d5cff}
+html[data-theme="dark"] .btn.ghost{border-color:#3a4f7d;color:var(--ink)}
+html[data-theme="dark"] .btn.ghost:hover{border-color:var(--blue)}
+html[data-theme="dark"] .feature-card:hover{border-color:#3a4f7d;background:#14223f}
+html[data-theme="dark"] .f-icon{background:linear-gradient(145deg,#1a2c52,#132341);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="dark"] .score-ring{background:conic-gradient(var(--blue) calc(var(--p)*1%),#26365a 0)}
+html[data-theme="dark"] .score-ring::before{background:var(--soft)}
+html[data-theme="dark"] .score-halo i{box-shadow:0 0 0 3px #26365a}
+html[data-theme="dark"] .receipt-paper{background:#0d1730;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+html[data-theme="dark"] .receipt-paper pre{background:var(--soft);color:#e6eeff}
+html[data-theme="dark"] .card{background:#0d1730}
+html[data-theme="dark"] .card.soft{background:var(--soft)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0a1428;color:var(--ink);border-color:#3a4f7d}
+html[data-theme="dark"] input[readonly]{background:var(--soft)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa3c4}
+html[data-theme="dark"] .checklist label{background:#0d1730}
+html[data-theme="dark"] .preset-row button,html[data-theme="dark"] .entry-actions button{background:var(--soft);color:var(--ink);border-color:#3a4f7d}
+html[data-theme="dark"] .steps{color:#c9d6f2}
+html[data-theme="dark"] .entry{background:#0d1730}
+html[data-theme="dark"] .entry-meta code{background:var(--soft);color:#dbe7ff}
+html[data-theme="dark"] .pill.strong{background:#2f6bff;color:#fff}
+html[data-theme="dark"] .next-box h3{color:var(--blue-dark)}
+html[data-theme="dark"] .float-chip{background:#0d1730;border-color:var(--line);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+html[data-theme="dark"] .solid-stage::before{background:radial-gradient(circle at 38% 32%,#1a2c52 0,#132341 46%,rgba(19,35,65,0) 72%)}
+html[data-theme="dark"] .face-front{background:linear-gradient(145deg,#ffffff 0%,#eef4ff 58%,#c9d9fb 100%)}
+html[data-theme="dark"] .theme-toggle{background:var(--soft);border-color:var(--line);color:#ffd98a}
+html[data-theme="dark"] footer{color:var(--muted)}
+@media(max-width:560px){
+  .theme-toggle{width:40px;height:40px}
+  header.top{gap:9px}
+  .brand{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.menu a .menu-arrow{transition:none}}
