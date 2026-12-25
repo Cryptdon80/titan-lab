@@ -15,3 +15,8 @@
 - Test caught a fairness bug before shipping: capped boost could still buy the
   front of a short queue, so boost now also cannot overtake more than half
   the people ahead of you.
+
+## 25 Dec 2026 nav fix
+Banned two-row cut-off nav removed. Single following header, links inside menu with icons, menu closes and lands.
+
+Waitlist menu: asymmetric editorial fullscreen, dark green brand panel, cream roman numeral links, close X top right, theme switch before burger.

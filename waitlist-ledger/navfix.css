@@ -1,0 +1,81 @@
+
+/* navfix 25 Dec: banned two-row nav removed. Single following header. */
+header{flex-wrap:nowrap!important;position:sticky!important;top:0!important;z-index:90!important}
+header .brand,header .logo{flex:0 1 auto;min-width:0}
+section[id],main [id]{scroll-margin-top:92px}
+.n15-links,.n15-panel,.n15-toggle,.n15-util{display:none!important}
+header .menu a .nf-ic, .menu a .nf-ic{width:20px;height:20px;flex:0 0 auto;color:#0e7a5f}
+.menu a.nf-active{box-shadow:inset 3px 0 0 #0e7a5f}
+@media(max-width:900px){
+ header nav.links,header .links,header .desktop-nav,header .nav-links,header .spots-pill{display:none!important}
+ header .burger,header .menu-btn,header #burger,header #menuBtn{display:flex!important;margin-left:auto!important;flex:0 0 auto!important}
+ header .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+ header .nav-actions .btn{display:none!important}
+}
+
+/* Waitlist editorial fullscreen menu, reference IMG_1662 mechanism, own colours */
+header.nav{gap:12px;padding:10px clamp(14px,4vw,40px);min-height:64px}
+header .links,header .spots-pill,header .nav-actions .btn{display:none!important}
+header .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+header .burger{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
+header .burger span{transition:.3s}
+header .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+header .burger.open span:nth-child(2){opacity:0}
+header .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.wl-theme{order:1;width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--border);background:var(--paper);color:#0a5c47;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px rgba(92,64,20,.14)}
+.wl-theme svg{width:21px;height:21px}
+.wl-theme .ic-sun{display:none}
+html[data-theme=dark] .wl-theme{background:#12352b;color:#fbbf24;border-color:rgba(255,255,255,.2)}
+html[data-theme=dark] .wl-theme .ic-sun{display:block}
+html[data-theme=dark] .wl-theme .ic-moon{display:none}
+header .burger{order:2}
+.wl-menu{position:fixed;inset:0;z-index:120;padding:0;display:grid;grid-template-columns:minmax(300px,42%) 1fr;background:#fffdf7;animation:menuIn .35s cubic-bezier(.2,.9,.25,1)}
+.wl-menu[hidden]{display:none!important}
+.wl-menu-left{position:relative;overflow:hidden;background:radial-gradient(520px 340px at 85% 8%,rgba(242,169,59,.5),transparent 60%),radial-gradient(460px 420px at 0% 100%,rgba(255,107,74,.4),transparent 62%),linear-gradient(155deg,#07392c,#0e7a5f 58%,#064e3b);color:#fff;padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;gap:34px}
+.wl-menu-left::after{content:"";position:absolute;inset:auto -70px -90px auto;width:280px;height:280px;border:1.5px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.05),0 0 0 92px rgba(255,255,255,.04)}
+.wl-menu-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
+.wl-menu-brand span{color:#fbbf24}
+.wl-menu-logo{width:48px;height:48px;display:grid;place-items:center}
+.wl-menu-logo svg{width:48px;height:48px}
+.wl-ticket{position:relative;z-index:1;background:rgba(255,253,247,.96);color:#1c2b26;border-radius:20px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:rotate(-2deg);max-width:360px}
+.wl-ticket-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e7dcc4}
+.wl-ticket-row i{width:12px;height:12px;border-radius:50%;background:#f2a93b;box-shadow:0 0 0 5px rgba(242,169,59,.2);flex:0 0 auto}
+.wl-ticket-row:nth-child(2) i{background:#0e7a5f}.wl-ticket-row:nth-child(3) i{background:#ff6b4a}
+.wl-ticket-row b{font-size:1rem}.wl-ticket-row em{margin-left:auto;font-style:normal;color:#0a5c47;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.wl-ticket-perf{border-top:2.5px dashed #e7dcc4;margin:16px -22px 12px}
+.wl-ticket p{margin:0;font-weight:800;font-size:1.15rem}
+.wl-menu-tag{position:relative;z-index:1;margin:auto 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;max-width:380px}
+.wl-menu-right{position:relative;background:#fffdf7;padding:clamp(70px,8vh,96px) clamp(26px,5vw,72px) 34px;overflow:auto}
+.wl-close{position:absolute;top:18px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:#fff;color:#1c2b26;cursor:pointer;display:grid;place-items:center;z-index:2}
+.wl-close svg{width:23px;height:23px}
+.wl-menu-right nav{display:flex;flex-direction:column}
+.wl-menu-right nav a{position:relative;display:flex;align-items:center;gap:18px;padding:17px 2px;border-bottom:1px solid #e7dcc4;text-decoration:none;color:#1c2b26;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.55rem,3.4vw,2.55rem);font-weight:600;letter-spacing:-.02em}
+.wl-num{font-family:Inter,system-ui,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#0e7a5f;min-width:34px}
+.wl-label{flex:1}
+.wl-menu-right .nf-ic{color:#0e7a5f;width:22px;height:22px}
+.wl-line{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,#0e7a5f,#f2a93b,#ff6b4a);transition:width .35s ease}
+.wl-menu-right nav a:hover .wl-line,.wl-menu-right nav a.nf-active .wl-line{width:100%}
+.wl-menu-right nav a.nf-active{box-shadow:none;color:#064e3b}
+.wl-menu-right nav a.wl-join{color:#0a5c47}
+.wl-menu .menu-note{margin-top:26px}
+html[data-theme=dark]{--bg:#0b1f19;--paper:#12352b;--ink:#f4efe2;--muted:#b9c9c0;--border:rgba(255,255,255,.16)}
+html[data-theme=dark] body{background:radial-gradient(800px 420px at 90% -5%,rgba(255,107,74,.18),transparent 60%),radial-gradient(760px 460px at -8% 26%,rgba(14,122,95,.3),transparent 60%),#0b1f19;color:#f4efe2}
+html[data-theme=dark] header.nav{background:rgba(11,31,25,.92)}
+html[data-theme=dark] .wl-menu-right{background:#0e2a21}
+html[data-theme=dark] .wl-menu-right nav a{color:#f4efe2;border-bottom-color:rgba(255,255,255,.16)}
+html[data-theme=dark] .wl-close{background:#12352b;color:#fbbf24;border-color:rgba(255,255,255,.2)}
+html[data-theme=dark] .card,html[data-theme=dark] .panel,html[data-theme=dark] .ticket{background:#12352b;color:#f4efe2}
+@media(max-width:760px){
+ .wl-menu{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .wl-menu-left{padding:22px 22px 18px;gap:16px}
+ .wl-menu-brand{font-size:1.25rem}.wl-menu-logo,.wl-menu-logo svg{width:40px;height:40px}
+ .wl-ticket{display:none}
+ .wl-menu-tag{font-size:1.25rem;margin:0}
+ .wl-menu-right{padding:58px 22px 26px}
+ .wl-menu-right nav a{font-size:1.5rem;padding:13px 2px;gap:12px}
+ .wl-num{min-width:28px}
+ header .brand{font-size:1.08rem}
+}
+.wl-menu .wl-menu-right nav a{color:#1c2b26}
+.wl-menu .wl-menu-right nav a .wl-num{color:#ff6b4a}
+html[data-theme=dark] .wl-menu .wl-menu-right nav a{color:#f4efe2}
