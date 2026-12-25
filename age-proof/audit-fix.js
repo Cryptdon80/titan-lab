@@ -1,6 +1,5 @@
 /* Master audit fix: Escape closes menus, remove injected email pills. Premium polish 2026-12-23. */
 (function(){
- function clean(){document.querySelectorAll('a,button,div,span').forEach(function(e){var t=(e.textContent||'').trim();if((t==='Send email'||t.indexOf('stillj046@gmail.com')>-1)&&e.children.length===0){var p=e.closest('a,button')||e;p.remove();}});}
  clean();
  function closeMenu(){
   var menu=document.getElementById('menu');
