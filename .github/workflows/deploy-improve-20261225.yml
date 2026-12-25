@@ -1,0 +1,39 @@
+name: Deploy improve 20261225
+on:
+  push:
+    paths: ['titanlab-improve-20261225.zip', 'dayproof-improve-20261225.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Titan root and or DayProof subfolder preserving siblings
+        run: |
+          set -euo pipefail
+          unpack() {
+            rm -rf /tmp/pkg; mkdir -p /tmp/pkg; unzip -q "$1" -d /tmp/pkg
+            if [ ! -f /tmp/pkg/index.html ]; then d=$(find /tmp/pkg -mindepth 2 -maxdepth 2 -name index.html | head -1); test -n "$d"; root=$(dirname "$d"); else root=/tmp/pkg; fi
+            rm -rf "$root/.github" "$root/.git"
+          }
+          if [ -f titanlab-improve-20261225.zip ]; then
+            unpack titanlab-improve-20261225.zip
+            rm -rf "$root/beyond-lab" "$root/day-proof" "$root/age-proof" "$root/node-proof" "$root/waitlist-ledger" "$root/waste-proof"
+            cp -a "$root"/. .
+            rm -f titanlab-improve-20261225.zip
+          fi
+          if [ -f dayproof-improve-20261225.zip ]; then
+            unpack dayproof-improve-20261225.zip
+            rm -rf day-proof; mkdir -p day-proof
+            cp -a "$root"/. day-proof/
+            rm -f dayproof-improve-20261225.zip
+          fi
+          ls -la; ls day-proof | head -20
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'Deploy titanlab dayproof improve 20261225 preserving subfolders'
+          git push
