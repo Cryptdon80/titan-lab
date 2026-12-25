@@ -1,11 +1,10 @@
 
 const $=id=>document.getElementById(id);
 const burger=$("burger"),menu=$("menu"),scrim=$("scrim");
-function setMenu(open){menu.classList.toggle("open",open);burger.classList.toggle("open",open);scrim.classList.toggle("show",open);document.body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",String(open));burger.setAttribute("aria-label",open?"Close menu":"Open menu");menu.setAttribute("aria-hidden",String(!open))}
+function setMenu(open){menu.classList.toggle("open",open);burger.classList.toggle("open",open);scrim.classList.toggle("show",open);document.body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",String(open));burger.setAttribute("aria-label",open?"Close menu":"Open menu")}
 burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 scrim.addEventListener("click",()=>setMenu(false));
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false),true));
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#menu a"))setMenu(false)},true);
 window.addEventListener("hashchange",()=>setMenu(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
 const tilt=$("tilt"),stage=$("stage");

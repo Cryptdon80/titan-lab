@@ -1,6 +1,6 @@
 # TitanLab prep lab
 
-**Prep only. Not submission code.** A concept simulator and research shortlist for HackTitan. Do not submit this, do not copy it into the event repo, and do not present it as event work. The event project must be built fresh inside the official window under the official rules.
+**Prep only. Not submission code.** A concept interactive build and research shortlist for HackTitan. Do not submit this, do not copy it into the event repo, and do not present it as event work. The event project must be built fresh inside the official window under the official rules.
 
 ## Run it
 Open `index.html` in a browser. No build step, no network, no accounts.
@@ -17,4 +17,4 @@ Ranks six concepts (Index Doctor, Rollback Rehearsal, Schema Time Machine, Backu
 - `screenshots/` for desktop and mobile captures
 
 ## Limits
-Prize, eligibility and rubric details come from public listings checked 23 Dec 2026 and can change. Reconfirm on the official event page at kickoff. No signup, entry, deployment or spending was done for this lab.
+Prize, eligibility and rubric details come from public listings checked 23 Dec 2026 and can change. Reconfirm on the official event page at kickoff. Event window details are recorded from public listings.
