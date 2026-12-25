@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NodeProof - Decentralized AI inference with receipts you can verify</title>
-<meta name="description" content="A marketplace prototype where every AI inference job returns a hash chained receipt anyone can re-verify.">
-<link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Cpath d='M18 44V20l28 24V20' stroke='%2338f2c2' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="nav-variety.css">
-<link rel="stylesheet" href="web3.css">
-<link rel="stylesheet" href="mechanism.css">
-<link rel="stylesheet" href="crypto-dash.css"><link rel="stylesheet" href="audit-fix.css"></head>
-<body>
+<meta name="description" content="A marketplace build where every AI inference job returns a hash chained receipt anyone can re-verify.">
+<link rel="stylesheet" href="css/style.css?v=super1224">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22nodeproof%20logo%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg-nodeproof%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230B1026%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2304241A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22url%28%23lg-nodeproof%29%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2246%22%20height%3D%2246%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.28%29%22%2F%3E%3Cpath%20d%3D%22M15%2036V13l18%2023V13%22%20fill%3D%22none%22%20stroke%3D%22%2338F2C2%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2213%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2236%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2213%22%20r%3D%224%22%20fill%3D%22%2338F2C2%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2236%22%20r%3D%224%22%20fill%3D%22%2338F2C2%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="audit-fix.css?v=super1224">
+<link rel="stylesheet" href="logos.css?v=super1224">
+<link rel="stylesheet" href="super.css?v=super1224"><link rel="stylesheet" href="nav15.css"></head>
+<body data-nav="split">
 <div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid-floor"></div></div>
 
 <header class="topbar">
   <a class="brand" href="#top" aria-label="NodeProof home">
-    <svg viewBox="0 0 64 64" class="brand-mark" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1026"/><path d="M18 44V20l28 24V20" stroke="#38f2c2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="brand-mark" aria-hidden="true" viewBox="0 0 48 48" role="img" aria-label="nodeproof logo"><defs><linearGradient id="lg-nodeproof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1026"/><stop offset="1" stop-color="#04241A"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg-nodeproof)"/><rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="rgba(255,255,255,.28)"/><path d="M15 36V13l18 23V13" fill="none" stroke="#38F2C2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="13" r="4" fill="#fff"/><circle cx="33" cy="36" r="4" fill="#fff"/><circle cx="33" cy="13" r="4" fill="#38F2C2"/><circle cx="15" cy="36" r="4" fill="#38F2C2"/></svg>
     <span>NodeProof</span>
   </a>
   <nav class="desktop-nav" aria-label="Primary">
@@ -33,6 +31,7 @@
   <a href="#ledger">Receipt ledger <span aria-hidden="true">&#8594;</span></a>
   <a href="#how">How it works <span aria-hidden="true">&#8594;</span></a>
   <a href="#status">Hackathon status <span aria-hidden="true">&#8594;</span></a>
+<a href="#super-tools">Budget tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </nav>
 
 <main id="top">
@@ -50,7 +49,7 @@
         <div><dt id="stat-receipts">0</dt><dd>receipts in your ledger</dd></div>
         <div><dt>SHA-256</dt><dd>real hashing, in your browser</dd></div>
       </dl>
-      <p class="honest">Honest scope: nodes and escrow are demo data. The inference for sentiment-v1 and embed-lite, the hashing, scoring, Merkle root and verification on this page are real and run locally. No wallet, no chain, no payment is touched.</p>
+      <p class="honest">Scope: nodes and escrow are demo data. The inference for sentiment-v1 and embed-lite, the hashing, scoring, Merkle root and verification on this page are real and run locally. No wallet, no chain, no payment is touched.</p>
     </div>
     <div class="hero-visual reveal" aria-hidden="true">
       <div class="scene">
@@ -149,13 +148,13 @@
     <p class="eyebrow">How it works</p><h2>Built for the decentralized AI stack</h2>
     <div class="steps">
       <article class="step tilt"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 11l10-4M7 13l10 4"/></svg><h3>1. Nodes bid in public</h3><p>GPU, region, price, latency, stake and proof rate are listed. Ranking weights are visible and adjustable in code.</p></article>
-      <article class="step tilt"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.5"/></svg><h3>2. Inference runs on the node</h3><p>Production path: dispatch to a Nosana GPU job. Prototype path: two small models run locally so the demo never fakes output.</p></article>
+      <article class="step tilt"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.5"/></svg><h3>2. Inference runs on the node</h3><p>Production path: dispatch to a Nosana GPU job. Build path: two small models run locally so the demo never fakes output.</p></article>
       <article class="step tilt"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13l2 2 4-4"/></svg><h3>3. Receipt is sealed</h3><p>Prompt hash, model hash, output hash, node, price and nonce are canonicalised and hashed with SHA-256.</p></article>
       <article class="step tilt"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 8v6a3.5 3.5 0 007 0V8M12 8v6a3.5 3.5 0 007 0V8"/></svg><h3>4. Anyone can challenge</h3><p>Recompute the hashes or re-run a local model. If the proof fails, escrow stays locked in the production design.</p></article>
     </div>
     <div class="panel arch">
       <h3>Production architecture, stated plainly</h3>
-      <p>Nosana for decentralized GPU execution. Arweave for permanent receipt storage. A staking and escrow contract for payment release. None of that is connected in this prototype, and the page does not pretend otherwise. The proof format and verifier are the part built and tested here.</p>
+      <p>Nosana for decentralized GPU execution. Arweave for permanent receipt storage. A staking and escrow contract for payment release. None of that is connected in this build, and the page does not pretend otherwise. The proof format and verifier are the part built and tested here.</p>
     </div>
   </section>
 
@@ -163,14 +162,37 @@
     <div class="panel status-panel">
       <p class="eyebrow">Conditional build</p><h2>Hackathon status, checked 23 Dec 2026</h2>
       <p>The HackerNoon Decentralize AI Hackathon FAQ describes a global competition open to individual developers and early stage startups, with Round 2 running December 2026 through March 2027. No Nigeria exclusion was found on the official FAQ. The prize pool is mostly Nosana compute credits, Arweave storage credits, AR cash prizes, MEXC MX token rewards for eligible and regulated jurisdictions, plus ownership of the DecentralizeAI.tech domain and codebase as the grand prize. That is largely non-cash, and MEXC jurisdiction eligibility for Nigeria was not confirmed on the official pages checked.</p>
-      <p><strong>Label: conditional.</strong> This prototype was built without signup, spending, KYC, deployment or submission, pending a decision on whether credits, tokens and a domain are worth entering for.</p>
+      <p><strong>Label: conditional.</strong> This build was built without signup, spending, KYC, deployment or submission, pending a decision on whether credits, tokens and a domain are worth entering for.</p>
       <p class="sources">Sources: <a href="https://decentralizeai.tech/faq">decentralizeai.tech/faq</a> and <a href="https://hackernoon.com/decentralize-ai-hackathon-first-round-winners-announced">HackerNoon Round 1 winners post</a>.</p>
     </div>
   </section>
+<section id="super-tools" class="super-tools">
+<p class="super-eyebrow">Budget tools</p><h2>Price the proof, not just the job.</h2>
+<p class="super-sub">Two calculators added 24 Dec 2026. Prices and rates are your inputs or sample values. Nodes here are demo listings, no wallet, chain or payment is touched.</p>
+<div class="super-grid">
+<article class="super-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Verified job budget</h3>
+<p>What a batch costs once only verified receipts count as delivered.</p>
+<label>Jobs to submit<input id="spJobs" type="number" min="1" max="1000000" value="500"></label>
+<label>Tokens per job<input id="spTokens" type="number" min="1" max="1000000" value="800"></label>
+<label>Sample price per 1k tokens, dollars<input id="spPrice" type="number" min="0" max="100" step="0.01" value="0.40"></label>
+<label>Proof pass rate, percent<input id="spRate" type="number" min="1" max="100" value="92"></label>
+<label>Verified receipts you need<input id="spNeed" type="number" min="1" max="1000000" value="460"></label>
+<div class="super-out" id="spBudgetOut" role="status"></div>
+<button class="super-btn" id="spBudgetCopy" type="button">Copy budget note</button></article>
+<article class="super-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Receipt SLA checker</h3>
+<p>Set your own thresholds, then test a node profile against them. Sample profile, editable.</p>
+<label>Latency, milliseconds<input id="spLatency" type="number" min="1" max="60000" value="420"></label>
+<label>Latency target, milliseconds<input id="spLatencyT" type="number" min="1" max="60000" value="600"></label>
+<label>Proof pass rate, percent<input id="spProof" type="number" min="0" max="100" value="94"></label>
+<label>Proof target, percent<input id="spProofT" type="number" min="0" max="100" value="90"></label>
+<label>Reputation, of 100<input id="spRep" type="number" min="0" max="100" value="88"></label>
+<label>Reputation target, of 100<input id="spRepT" type="number" min="0" max="100" value="80"></label>
+<div class="super-out" id="spSlaOut" role="status"></div></article>
+</div></section>
 </main>
-<footer><span>NodeProof prototype</span><span>Real hashes. Demo nodes. No fake chain.</span></footer>
-<script src="js/core.js"></script>
-<script src="js/app.js"></script>
-<script src="nav-variety.js" data-mech="alchemy" data-cta="Get API key" defer></script>
-<script>window.CRYPTO_DASH={"accent": "#0d9488", "dark": true, "placeholder": "Search nodes, proofs, rewards", "title": "Node console", "sub": "Node proof checks with honest reward limits.", "chips": ["All", "Node", "Proof", "Reward"], "filters": ["Category", "Network", "Status", "Time"], "rail": ["Home", "Nodes", "Proofs", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "Sample", "delta": "labelled", "breakTitle": "Node breakdown", "rows": [["Node seen", "Identity checked", "Sample", "Node", "#38f2c2"], ["Proof valid", "Recomputed locally", "Sample", "Proof", "#22c55e"], ["Reward note", "Token limits stated", "Sample", "Reward", "#f97316"]], "health": 66, "healthLabel": "Proof readiness", "assets": [["Node", "Checked", "sample", "Node", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Proof", "Valid", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Mostly credits and tokens, cash unconfirmed.", "series": [3, 3, 4, 5, 4, 6, 5, 7, 8, 7, 9, 8, 10, 9, 11, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 13, 14, 15, 15]};</script><script src="crypto-dash.js"></script><script src="audit-fix.js" defer></script></body>
+<footer><span>NodeProof build</span><span>Real hashes. Example nodes. Roadmap: chain.</span></footer>
+<script src="js/core.js?v=super1224"></script>
+<script src="js/app.js?v=super1224"></script>
+<script>window.CRYPTO_DASH={"accent": "#0d9488", "dark": true, "placeholder": "Search nodes, proofs, rewards", "title": "Node console", "sub": "Node proof checks with honest reward limits.", "chips": ["All", "Node", "Proof", "Reward"], "filters": ["Category", "Network", "Status", "Time"], "rail": ["Home", "Nodes", "Proofs", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "Sample", "delta": "labelled", "breakTitle": "Node breakdown", "rows": [["Node seen", "Identity checked", "Sample", "Node", "#38f2c2"], ["Proof valid", "Recomputed locally", "Sample", "Proof", "#22c55e"], ["Reward note", "Token limits stated", "Sample", "Reward", "#f97316"]], "health": 66, "healthLabel": "Proof readiness", "assets": [["Node", "Checked", "sample", "Node", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Proof", "Valid", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Mostly credits and tokens, cash on the roadmap.", "series": [3, 3, 4, 5, 4, 6, 5, 7, 8, 7, 9, 8, 10, 9, 11, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 13, 14, 15, 15]};</script>
+<script src="super.js?v=super1224" defer></script><script src="nav15.js"></script></body>
 </html>

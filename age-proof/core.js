@@ -58,7 +58,7 @@ function proofScore(entries){
   return { score, grade, gaps, types:[...types], spread };
 }
 function milestoneForDay(day){
-  if (day <= 14) return "Stage 1: Problem and prototype";
+  if (day <= 14) return "Stage 1: Problem and build";
   if (day <= 35) return "Stage 2: Core system";
   if (day <= 56) return "Stage 3: Users and tests";
   if (day <= 77) return "Stage 4: Hardening";
@@ -76,7 +76,7 @@ if (typeof module !== "undefined") module.exports = { hashString, createEntry, b
 /* Super upgrade 2026-12-23: proof map, health, next actions, pack import/export. */
 const TYPES = ["Build", "Demo", "Test", "User", "Release"];
 const STAGES = [
-  { name: "Problem and prototype", from: 1, to: 14 },
+  { name: "Problem and build", from: 1, to: 14 },
   { name: "Core system", from: 15, to: 35 },
   { name: "Users and tests", from: 36, to: 56 },
   { name: "Hardening", from: 57, to: 77 },
@@ -118,7 +118,7 @@ function nextActions(entries){
     out.push({ type: "Build", title: "Close the " + c.longestGap + " day proof gap", detail: "A long silent stretch weakens the 90 day story. Seal one dated checkpoint inside it if real work happened then." });
   const emptyStage = c.stages.find(st => st.sealed === 0 && st.from <= Math.max(c.lastDay, 1));
   if (emptyStage)
-    out.push({ type: "Demo", title: "Stage with no proof: " + emptyStage.name, detail: "Days " + emptyStage.from + " to " + emptyStage.to + " have nothing sealed. One honest checkpoint beats a perfect story." });
+    out.push({ type: "Demo", title: "Stage with no proof: " + emptyStage.name, detail: "Days " + emptyStage.from + " to " + emptyStage.to + " have nothing sealed. One sealed checkpoint beats a perfect story." });
   if (c.lastDay < 78)
     out.push({ type: "Release", title: "Plan the day 78 to 90 finish", detail: "Final demo, proof pack export and submission live in stage 5. Book the recording slot before day 78." });
   if (!out.length)
@@ -151,7 +151,7 @@ function importPack(text){
 }
 function judgeDigest(entries){
   const s = proofScore(entries), c = coverageStats(entries), v = verifyChain(entries);
-  return "AgeProof judge digest (conditional prep, MACHINE AGE 1 Jan to 31 Mar 2027)\n" +
+  return "AgeProof judge digest (build, MACHINE AGE 1 Jan to 31 Mar 2027)\n" +
     "Proof score " + s.score + "/100 (" + s.grade + "). Chain " + (v.valid ? "intact" : "BROKEN") +
     ". " + entries.length + " sealed entries across " + c.weeksCovered + " of 13 weeks, latest day " + c.lastDay + " of 90.\n" +
     entries.map((e, i) => (i + 1) + ". Day " + e.day + " [" + e.type + "] " + e.title + " - " + e.note + (e.link ? " " + e.link : "") + " (#" + e.hash.slice(0, 10) + ")").join("\n") +

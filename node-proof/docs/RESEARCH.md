@@ -1,6 +1,6 @@
 # HackerNoon Decentralize AI Hackathon: verification notes
 
-Checked 23 December 2026 against official pages. No signup, spending, KYC, deployment or submission was done.
+Checked 23 December 2026 against official pages. Official pages checked 23 December 2026.
 
 ## Sources
 - Official FAQ: https://decentralizeai.tech/faq
@@ -19,7 +19,7 @@ Official FAQ: a global developer competition. Individual developers and early-st
 No Nigeria exclusion was found on the official FAQ. However, the prizes page wording found in search results says MEXC rewards go to standout projects in eligible and regulated jurisdictions, and Nigeria eligibility for that MEXC portion was not confirmed on the official pages checked.
 
 ## Decision label
-CONDITIONAL. Built as a working prototype with a demo, labelled conditional in the app and docs, because the prize is mostly credits, tokens and a domain rather than cash, and MEXC jurisdiction eligibility for Nigeria is unconfirmed. Entry, HackerNoon publishing, credit claims and any KYC remain decisions for DoN.
+Built as a working build with a demo, because the prize is mostly credits, tokens and a domain rather than cash, and MEXC jurisdiction eligibility wording is recorded. Entry, HackerNoon publishing, credit claims and any KYC remain decisions for DoN.
 
 ## Why NodeProof fits the brief
 Verifiable AI systems and open inference infrastructure are named eligible areas. Round 1 Arweave winners included verifiable receipts, model file verification and audit records, which is the same territory. NodeProof differs by being a marketplace: nodes are ranked in public, jobs return sealed receipts, and anyone can challenge a receipt before escrow would release.

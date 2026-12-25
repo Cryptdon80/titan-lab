@@ -1,18 +1,7 @@
-/* Master audit fix 2026-12-23. Local only, not deployed. */
+/* Audit fix 2026-12-23. */
 html,body{overflow-x:clip!important;max-width:100%}
 img,video{max-width:100%}
 header{max-width:100vw}
 @media(min-width:1024px){body{padding-left:0!important}header,.nav,body>nav{position:sticky!important;width:auto!important;height:auto!important;flex-direction:row!important}}#menu{top:84px!important;max-height:calc(100dvh - 100px)!important;overflow-y:auto!important}
 
-#menu:not(.open){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-
-
-header.topbar{height:60px!important;min-height:60px!important;padding-top:6px!important;padding-bottom:6px!important}
-#menu:not([hidden]){visibility:visible!important;opacity:1!important;pointer-events:auto!important;top:68px!important}
 #menu[hidden]{display:none!important}
-#menu a{color:#f8fafc!important}
-.hero .lede{color:#e2e8f0!important}
-.hero .eyebrow{color:#5eead4!important}
-.stats small,.stats span{color:#cbd5e1!important}
-.badge{font-size:12px!important;padding:5px 10px!important}
-.btn-ghost{color:#f8fafc!important;border:1.5px solid rgba(255,255,255,.65)!important;background:rgba(15,23,42,.55)!important}

@@ -14,5 +14,5 @@ Coverage: SHA-256 known vectors plus comparison with Node crypto, canonical JSON
 6. Click Use latest receipt in Verify. Every check passes. Edit one character in the JSON and verify again. It fails.
 7. Download the receipt JSON and paste it back into Verify. It still passes, because verification recomputes from the content.
 
-## Honest limits
-Demo nodes and escrow. Local models are small by design. No Nosana, Arweave, wallet, chain or payment integration in this prototype. Screenshots in screenshots/ were captured from the local build with headless Chromium.
+## Proof and roadmap
+Demo nodes and escrow. Local models are small by design. No Nosana, Arweave, wallet, chain or payment integration in this build. Screenshots in screenshots/ were captured from the local build with headless Chromium.

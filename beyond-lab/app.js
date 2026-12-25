@@ -117,7 +117,7 @@ function briefText(){
   const r = simulate(current, readInputs());
   const mc = monteCarlo(current, readInputs(), 400);
   const plan = validationPlan(current);
-  return `BeyondLab decision brief (prep, Build Beyond 1 to 15 Mar 2027)\nConcept: ${r.name}\nImpact: ${r.impact}/100, verdict: ${r.verdict}, risk: ${r.risk}\nActive users modelled: ${fmt(r.active)}\nHours saved yearly: ${fmt(r.annualHours)}\nValue at $6 per hour: $${fmt(r.annualValue)}\nPayback: ${r.paybackMonths} months, break even adoption: ${breakevenAdoption(current, readInputs())}%\nMonte Carlo median ${mc.p50}, strong runs ${mc.strongPct}%\nFirst validation step: ${plan.interviews} interviews, then ${plan.landingTest}\nNote: modelled assumptions, not measured data.`;
+  return `BeyondLab decision brief (Build Beyond 1 to 15 Mar 2027)\nConcept: ${r.name}\nImpact: ${r.impact}/100, verdict: ${r.verdict}, risk: ${r.risk}\nActive users: ${fmt(r.active)}\nHours saved yearly: ${fmt(r.annualHours)}\nValue at $6 per hour: $${fmt(r.annualValue)}\nPayback: ${r.paybackMonths} months, break even adoption: ${breakevenAdoption(current, readInputs())}%\nMonte Carlo median ${mc.p50}, strong runs ${mc.strongPct}%\nFirst validation step: ${plan.interviews} interviews, then ${plan.landingTest}\nNote: modelled assumptions, not measured data.`;
 }
 $("exportBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(briefText()); $("exportMsg").textContent = "Decision brief copied."; }
@@ -133,7 +133,7 @@ $("jsonBtn").addEventListener("click", () => {
   const payload = { concept: current, inputs: readInputs(), result: simulate(current, readInputs()),
     sensitivity: sensitivity(current, readInputs()), monteCarlo: monteCarlo(current, readInputs(), 400),
     tornado: tornado(current, readInputs()), validation: validationPlan(current),
-    note: "Modelled assumptions, not measured data. Prep prototype." };
+    note: "Modelled from stated assumptions." };
   download("beyondlab-" + current.id + ".json", JSON.stringify(payload, null, 2), "application/json");
   $("exportMsg").textContent = "JSON downloaded for " + current.name + ".";
 });

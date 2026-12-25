@@ -46,7 +46,7 @@
   }
   const hashObject = obj => sha256(canonical(obj));
 
-  // Demo seed nodes. Labelled as demo data in the UI. Not live providers.
+  // Seed nodes, labelled as sample data in the UI. Roadmap: live providers.
   const NODES = [
     { id:"node-lagos-01", name:"Lagos Edge A", region:"Lagos, NG", gpu:"RTX 4090", vram:24, models:["sentiment-v1","embed-lite","llama-3-8b"], pricePer1k:0.42, latencyMs:184, reputation:97, proofRate:99.2, uptime:99.4, stake:1250 },
     { id:"node-accra-02", name:"Accra Relay", region:"Accra, GH", gpu:"A10G", vram:24, models:["sentiment-v1","llama-3-8b"], pricePer1k:0.35, latencyMs:241, reputation:93, proofRate:98.1, uptime:98.7, stake:840 },
@@ -107,7 +107,7 @@
     if (model === "embed-lite") return { kind:"embedding", dimensions:8, vector: embedLite(prompt,8) };
     if (model === "sentiment-v1") return { kind:"sentiment", ...inferSentiment(prompt) };
     // Larger models are not run locally. Say so in the output instead of faking tokens.
-    return { kind:"unavailable-locally", note:"This prototype does not run " + model + " in the browser. Pick sentiment-v1 or embed-lite for a real local run, or connect a Nosana job in production." };
+    return { kind:"unavailable-locally", note:"This build does not run " + model + " in the browser. Pick sentiment-v1 or embed-lite for a real local run, or connect a Nosana job on the roadmapon." };
   }
 
   function createReceipt(input) {
@@ -127,7 +127,7 @@
       estimatedCostUsd: Math.round(((prompt.length / 4) / 1000) * input.pricePer1k * 1000000) / 1000000,
       nonce: String(input.nonce),
       createdAt: input.createdAt || new Date().toISOString(),
-      storage: "local-only prototype. Production target: Arweave permanent receipt plus Nosana job id."
+      storage: "local build. Roadmap: Arweave permanent receipt plus Nosana job id."
     };
     return { ...body, receiptHash: hashObject(body) };
   }

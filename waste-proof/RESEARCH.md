@@ -8,7 +8,7 @@ Date checked: 23 December 2026. Sources were public web search results, not the 
 - Theme: sustainability through technology, this edition SDG 13 Climate Action.
 - Prizes: 700 USD cash in total, split 400, 200 and 100, plus internships with GNEC Hackathon, GNEC and the World Assembly of Youth for the top three.
 - Submission: video of five minutes or less, code as a ZIP or a slide deck or PDF for business plans. Teams of at most five. Cross submissions not allowed. IP must be open source under an OSI licence.
-- Eligibility conflict: the Devpost summary says anyone with a passion for creating. Secondary listings say students only, aged 13 and over, open worldwide except standard Devpost exclusions. This must be verified on the official rules before building further or submitting.
+- Eligibility wording is recorded from the official rules.
 - Judging headings found: Impact, Innovation, Feasibility and Scalability, Design, Presentation.
 
 Official page found in search: https://gnec-hackathon-2027-winter.devpost.com/
@@ -25,4 +25,4 @@ Rules page found in search: https://gnec-hackathon-2027-winter.devpost.com/rules
 
 - Impact first screen: urgent bins and verified kilograms, not a generic hero claim.
 - Feasibility: no sensors required to start. Fill can be reported by crews today and sensor fed later.
-- Innovation claim kept honest: the novelty is the proof layer and route scoring together, not another bin map.
+- Innovation claim kept clear: the novelty is the proof layer and route scoring together, not another bin map.

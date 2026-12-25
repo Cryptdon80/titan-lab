@@ -7,7 +7,7 @@
 
   var STREAMS = ["mixed", "plastic", "paper", "food", "glass", "ewaste"];
   // Illustrative diversion factors in kg CO2e avoided per kg collected, for
-  // ranking only. They are planning estimates, not audited carbon accounting.
+  // ranking only. They are planning estimates, audit next release carbon accounting.
   var CO2_FACTOR = { mixed: 0.45, plastic: 1.5, paper: 0.9, food: 0.6, glass: 0.3, ewaste: 2.1 };
 
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }

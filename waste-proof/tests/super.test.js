@@ -1,0 +1,12 @@
+const assert = require("assert");
+const S = require("../super.js");
+const C = require("../core.js");
+assert.strictEqual(S.daysToThreshold(92,6,85),0);
+assert.strictEqual(S.daysToThreshold(31,6,85),9);
+assert.strictEqual(S.daysToThreshold(31,0,85),Infinity);
+const f = S.forecast(S.SEED,6,85,C);
+assert.strictEqual(f[0].days,0); assert.ok(f[f.length-1].days>=f[0].days);
+const r = S.thresholdRoute(S.SEED,70,C,{x:8,y:62,name:"Depot"});
+assert.strictEqual(r.stops.length,4); assert.ok(r.metres>0); assert.ok(r.kg>0);
+assert.strictEqual(S.thresholdRoute(S.SEED,99,C,{x:8,y:62}).stops.length,0);
+console.log("wasteproof super tests passed");

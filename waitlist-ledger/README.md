@@ -8,15 +8,15 @@ It dedupes inboxes, scores every signup for farm behaviour with named reasons,
 caps referral boost twice, and keeps an append only decision ledger a reviewer
 can audit and overrule.
 
-## Honest status
+## Status
 
-Prototype built toward the Launchly Project Sprint, 27 January to 24 February
+Build built toward the Launchly Project Sprint, 27 January to 24 February
 2027, 1,500 USD in prizes, theme social impact and community innovation.
 Eligibility note: the sprint targets students aged 13 to 18, so confirm entry
 eligibility on the official Devpost page before submitting anything.
 
 - Everything runs in the browser. No server, database or email is sent.
-- Device and network ids are simulated signals in the demo. Production needs
+- Device and network ids are example signals in the demo. Roadmap:
   a fingerprint service plus server side rate limits.
 - No double opt in confirmation yet. That is the next trust layer.
 

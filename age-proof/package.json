@@ -2,7 +2,7 @@
   "name": "ageproof",
   "version": "0.2.0",
   "private": true,
-  "description": "AgeProof hackathon prep prototype, super upgrade",
+  "description": "AgeProof hackathon build, super upgrade",
   "scripts": {
     "test": "node tests/core.test.js",
     "serve": "python3 -m http.server 8000"

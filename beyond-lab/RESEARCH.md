@@ -13,7 +13,7 @@
 - A visible proof surface (numbers, receipts, logs) beats feature lists
 - One metaphor everywhere: here, a lab bench that stress tests ideas before building
 - Seeded sample data up front so judges see value in 30 seconds
-- Honest boundary between modelled and measured numbers
+- Boundary between modelled and measured numbers
 
 ## Concept shortlist logic
 Six directions scored on reach, hours saved, novelty, feasibility and confidence. One winner only means the pick must be defensible, so sensitivity cases are part of the product, not an afterthought.

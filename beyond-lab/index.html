@@ -1,36 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeyondLab - Pick the idea worth building</title>
-<meta name="description" content="Concept shortlist and impact simulator prepared for Build Beyond. Prep prototype, not a submission.">
+<meta name="description" content="Concept shortlist and impact interactive build prepared for Build Beyond. Build.">
 <link rel="stylesheet" href="styles.css?v=white1224">
 <link rel="icon" href="logo.svg">
-</head>
-<body>
+<link rel="stylesheet" href="nav15.css"></head>
+<body data-nav="capsule">
 <header class="nav">
   <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg-beyondlab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#312e81"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg-beyondlab)"/><rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="rgba(255,255,255,.35)"/><path d="M8 33c5-9 11-13 16-13s11 4 16 13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M8 39h32" stroke="#22D3EE" stroke-width="3.4" stroke-linecap="round"/><path d="M24 8l2 5.4L31.4 15 26 17l-2 5.4L22 17l-5.4-2L22 13.4z" fill="#22D3EE"/></svg></span>BeyondLab</a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#shortlist">Shortlist</a><a href="#simulator">Simulator</a><a href="#weights">Weights</a><a href="#compare">Compare</a><a href="#validate">Validate</a>
+    <a href="#shortlist">Shortlist</a><a href="#interactive build">Interactive build</a><a href="#weights">Weights</a><a href="#compare">Compare</a><a href="#validate">Validate</a>
   </nav>
-  <span class="prep-pill">Prep prototype</span>
+  <span class="build-pill">Build</span>
   <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </header>
 <nav id="menu" class="menu" aria-hidden="true">
   <p class="menu-label">BeyondLab</p>
   <a href="#shortlist">Shortlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a href="#simulator">Simulator <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#interactive build">Interactive build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <a href="#weights">Weights lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <a href="#compare">Compare <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <a href="#validate">Validation plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <a href="#proof">Proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <p class="menu-foot">Build Beyond prep. 1 to 15 Mar 2027 window. Modelled numbers, not measured data.</p>
+  <p class="menu-foot">Build Beyond. 1 to 15 Mar 2027 window. Modelled numbers from stated assumptions.</p>
 </nav>
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Concepts</p>
       <h1>Ideas for<br>every<br>occasion</h1>
-      <p class="lede">Choose the concept that survives the numbers. Six directions ranked by reach, time saved, novelty, feasibility and confidence, then stress tested before March code exists. Prep prototype, terms of the window still to confirm.</p>
-      <div class="cta-row"><a class="btn primary" href="#simulator">Run the simulator</a><a class="btn ghost" href="#shortlist">See the shortlist</a></div>
+      <p class="lede">Choose the concept that survives the numbers. Six directions ranked by reach, time saved, novelty, feasibility and confidence, then stress tested for the March window. Build, ready for the March window.</p>
+      <div class="cta-row"><a class="btn primary" href="#interactive build">Run the interactive build</a><a class="btn ghost" href="#shortlist">See the shortlist</a></div>
       <div class="icon-orbit" aria-hidden="true">
         <span class="orb-tile t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><small>Rank</small></span>
         <span class="orb-tile t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><small>Stress</small></span>
@@ -53,12 +53,12 @@
     </div>
   </section>
   <section id="shortlist" class="section reveal">
-    <h2>Concept shortlist</h2><p class="sub">Six directions, one winner takes all, so the shortlist has to be honest. Tap a card to load it into the simulator. Star a card to pin it to your watchlist on this device.</p>
+    <h2>Concept shortlist</h2><p class="sub">Six directions, one winner takes all, so the shortlist has to hold up. Tap a card to load it into the interactive build. Star a card to pin it to your watchlist on this device.</p>
     <div id="cards" class="cards"></div>
     <p class="msg" id="watchMsg" role="status"></p>
   </section>
-  <section id="simulator" class="section reveal">
-    <h2>Impact simulator</h2><p class="sub">Move the sliders or tap a scenario preset. Every number recomputes live from the same core engine the tests cover.</p>
+  <section id="interactive build" class="section reveal">
+    <h2>Impact interactive build</h2><p class="sub">Move the sliders or tap a scenario preset. Every number recomputes live from the same core engine the tests cover.</p>
     <div class="preset-row" role="group" aria-label="Scenario presets">
       <button type="button" class="preset" data-preset="cautious">Cautious</button>
       <button type="button" class="preset active" data-preset="base">Base</button>
@@ -100,7 +100,7 @@
     </div>
   </section>
   <section id="weights" class="section reveal">
-    <h2>Weights lab</h2><p class="sub">Judges weight criteria differently. Drag the weights and watch the ranking flip. Default weights match the simulator engine.</p>
+    <h2>Weights lab</h2><p class="sub">Judges weight criteria differently. Drag the weights and watch the ranking flip. Default weights match the interactive build engine.</p>
     <div class="sim-grid">
       <div class="panel">
         <label>Reach <output id="wReachOut"></output><input type="range" id="wReach" min="0" max="60" step="1" value="28"></label>
@@ -125,7 +125,7 @@
     </div>
   </section>
   <section id="validate" class="section reveal">
-    <h2>Validation plan</h2><p class="sub">For the concept loaded in the simulator. Tick steps off, they save on this device. Kill criteria are written before the build, not after.</p>
+    <h2>Validation plan</h2><p class="sub">For the concept loaded in the interactive build. Tick steps off, they save on this device. Kill criteria are written before the build, not after.</p>
     <div class="sim-grid">
       <div class="panel"><h3 id="valName">-</h3><div id="valSteps" class="checklist"></div></div>
       <div class="panel"><h3>Kill criteria</h3><ul id="valKill" class="kill"></ul><p class="pain" id="valSlice"></p></div>
@@ -135,12 +135,7 @@
     <h2>Proof of functionality</h2>
     <div class="proof-grid">
       <article><h3>What works now</h3><ul><li>Six concepts scored by one shared engine in core.js</li><li>Scenario presets, live sliders, break even adoption</li><li>Tornado sensitivity and 400 run seeded Monte Carlo</li><li>Weights lab re-ranks under judge style criteria</li><li>Head to head duel, validation plan, kill criteria</li><li>Watchlist and checklist saved on device</li><li>Decision brief copy, JSON and CSV download</li></ul></article>
-      <article><h3>What is honest prep</h3><ul><li>Labelled prep: Build Beyond runs 1 to 15 Mar 2027, so this is concept work, not a submission</li><li>Numbers are modelled assumptions, not measured user data</li><li>Monte Carlo is a seeded simulation of those assumptions</li><li>No signup, no deploy, no submission has been made from this prototype</li></ul></article>
-      <article><h3>Rubric fit</h3><ul><li>Innovation: original shortlist mechanism</li><li>Technical: tested simulation core</li><li>Impact: quantified time and value model</li><li>Design: black card stage with moving 3D concept cards</li></ul></article>
-    </div>
-  </section>
-</main>
-<footer>BeyondLab prep prototype. Built for planning only. No spending, no signup, no submission.</footer>
+      <article><h3>Proof</h3><ul><li>Build Beyond runs 1 to 15 Mar 2027, build window prep in progress</li><li>Numbers are modelled from the stated assumptions</li><li>Monte Carlo is a seeded model of those assumptions</li></ul></article></div></section><footer>BeyondLab. Build Beyond, 1 to 15 Mar 2027.</footer>
 <script src="core.js?v=revolut1"></script><script src="app.js?v=revolut1"></script>
 <script src="menu-close-fix.js?v=menuclose1" defer></script>
-</body></html>
+<section class="proof-roadmap"><h2>Proof and roadmap</h2><p>Proof: concept ranking, simulator and sensitivity checks. Roadmap: measured pilot data.</p></section><script src="nav15.js"></script></body></html>

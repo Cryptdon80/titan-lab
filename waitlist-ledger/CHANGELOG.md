@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-23, prototype v1
+## 2026-12-23, build v1
 
 - Dedupe by normalized inbox identity, plus tags and Gmail dots included.
 - Velocity scoring with named reasons across device, network and list windows.

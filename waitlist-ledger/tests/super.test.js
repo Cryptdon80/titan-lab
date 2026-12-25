@@ -1,0 +1,12 @@
+const assert = require("assert");
+const S = require("../super.js");
+const C = require("../core.js");
+const r = S.farmRun(C,120,6,60,40);
+assert.strictEqual(r.counts.VERIFIED+r.counts.HELD+r.counts.BLOCKED,120);
+assert.ok(r.counts.BLOCKED>0); assert.strictEqual(r.chainOk,true);
+const again = S.farmRun(C,120,6,60,40);
+assert.deepStrictEqual(again.counts,r.counts);
+const w = S.wavePlan(50,20,65,48);
+assert.strictEqual(w.invitesNeeded,77); assert.strictEqual(w.waves,4);
+assert.strictEqual(w.rows[3].startsAfterHours,144);
+console.log("waitlistledger super tests passed");
