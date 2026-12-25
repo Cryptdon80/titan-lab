@@ -19,7 +19,7 @@ header #burger span{display:block!important;width:20px!important;height:2.5px!im
 header #burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}
 header #burger[aria-expanded="true"] span:nth-child(2){opacity:0!important}
 header #burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
-@media(max-width:900px){.bc-theme{margin-left:auto!important}}
+.bc-theme{margin-left:auto!important}
 
 html[data-theme="light"] .bc-theme{background:#fff;color:#12291c;border:1px solid #cfe3d2;box-shadow:0 10px 24px rgba(18,60,35,.14)}
 html[data-theme="light"] header #burger{background:#fff!important;border-color:#d7e8d8!important}
