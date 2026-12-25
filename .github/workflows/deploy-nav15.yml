@@ -1,0 +1,20 @@
+name: Deploy nav15 zip
+on:
+  push:
+    paths: ["titanlab-nav15-mega.zip"]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract nav15 zip over site files
+        run: |
+          unzip -o titanlab-nav15-mega.zip
+          rm titanlab-nav15-mega.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy nav15 mega navigation" || echo "No changes"
+          git push
