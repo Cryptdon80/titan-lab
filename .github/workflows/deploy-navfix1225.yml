@@ -1,0 +1,51 @@
+name: Deploy banned nav fixes 1225
+on:
+  push:
+    branches: [main]
+    paths:
+      - waitlistledger-navfix-editorial.zip
+      - ageproof-navfix.zip
+      - beyondlab-navfix.zip
+      - nodeproof-navfix.zip
+      - wasteproof-navfix.zip
+permissions:
+  contents: write
+concurrency: deploy-navfix1225
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract each nav fix zip into its own subfolder only
+        run: |
+          set -e
+          deploy() {
+            zip="$1"; target="$2"
+            if [ -f "$zip" ]; then
+              echo "Deploying $zip to $target only"
+              unzip -l "$zip"
+              tmp=$(mktemp -d)
+              unzip -o "$zip" -d "$tmp"
+              src="$tmp"
+              count=$(find "$tmp" -mindepth 1 -maxdepth 1 | wc -l)
+              if [ "$count" = "1" ] && [ ! -f "$tmp/index.html" ]; then
+                only=$(find "$tmp" -mindepth 1 -maxdepth 1)
+                if [ -d "$only" ] && [ -f "$only/index.html" ]; then src="$only"; fi
+              fi
+              test -f "$src/index.html"
+              mkdir -p "$target"
+              cp -a "$src"/. "$target"/
+              rm "$zip"
+              git add -A -- "$target" "$zip"
+            fi
+          }
+          deploy waitlistledger-navfix-editorial.zip waitlist-ledger
+          deploy ageproof-navfix.zip age-proof
+          deploy beyondlab-navfix.zip beyond-lab
+          deploy nodeproof-navfix.zip node-proof
+          deploy wasteproof-navfix.zip waste-proof
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --stat
+          git commit -m "Deploy banned nav fix to its subfolder only" || echo "No changes"
+          git push
