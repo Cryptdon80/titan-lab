@@ -1,6 +1,6 @@
 # TitanLab
 
-Concept lab, rubric scorer and incident rehearsal studio for HackTitan.
+Strategy lab, rubric scorer and incident rehearsal studio for HackTitan.
 
 ## Run and test
 Open `index.html` in a browser. No build step, no network, no accounts.

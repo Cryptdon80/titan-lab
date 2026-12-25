@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-23
-- Built the prep lab: interactive scoring simulator, research shortlist, gate checklist, proof and limits section.
+- Built the strategy lab: interactive scoring simulator, research shortlist, gate checklist, proof and roadmap section.
 - Added Node tests for the scoring engine and desktop plus mobile screenshots.
 - Build only throughout. 
 

@@ -41,3 +41,14 @@ function gates(){const all=[...document.querySelectorAll(".gate")],done=all.filt
 document.querySelectorAll(".gate").forEach(g=>g.addEventListener("change",gates));gates();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));render();
+
+/* Theme switch: light default, persisted, switch sits before Menu. */
+(function(){
+ const btn=$("themeToggle");if(!btn)return;
+ function apply(dark){document.documentElement.dataset.theme=dark?"dark":"light";
+  btn.setAttribute("aria-pressed",String(dark));
+  btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
+ apply(document.documentElement.dataset.theme==="dark");
+ btn.addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";
+  apply(dark);try{localStorage.setItem("titanlab-theme",dark?"dark":"light")}catch(e){}});
+})();

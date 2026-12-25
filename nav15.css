@@ -150,3 +150,22 @@ body[data-nav=editorial] header .cta,body[data-nav=editorial] header .nav-cta{bo
 body[data-nav=dock] .n15-links a{padding:8px 10px;font-size:10.5px}}
 
 html,body{overflow-x:clip}
+
+/* Improve 2026-12-25 night, mega only: single following row, switch before Menu rightmost.
+   Overrides the generic mobile rule that padded the page for a second row. */
+body[data-nav=mega]{padding-top:80px!important}
+html{scroll-padding-top:94px}
+body[data-nav=mega] header .nav{flex-wrap:nowrap}
+body[data-nav=mega] .theme-toggle{order:2}
+body[data-nav=mega] .n15-toggle{order:3;flex:none}
+body[data-nav=mega] .n15-panel.open{top:86px}
+@media(max-width:760px){
+ body[data-nav=mega]{padding-top:72px!important}
+ html{scroll-padding-top:86px}
+ body[data-nav=mega] header{padding:8px 12px!important;flex-wrap:nowrap}
+ body[data-nav=mega] header .nav{flex-wrap:nowrap;gap:8px}
+ body[data-nav=mega] header .logo{max-width:none;padding:7px 12px 7px 8px!important}
+ body[data-nav=mega] .n15-toggle{padding:10px 14px}
+ body[data-nav=mega] .n15-panel.open{top:78px;left:10px;right:10px;padding:16px}
+ body[data-nav=mega] .n15-links{order:0;flex:none;overflow:visible}
+}

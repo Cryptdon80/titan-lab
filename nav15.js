@@ -2,7 +2,7 @@
 var style=document.body.getAttribute('data-nav')||'floating';
 var h=document.querySelector('header');if(!h||h.querySelector('.n15-links'))return;
 var seen={},links=[];
-function add(a){var href=a.getAttribute('href');var t=(a.textContent||'').trim().replace(/\s+/g,' ');
+function add(a){var href=a.getAttribute('href');var t=(a.textContent||'').trim().replace(/\s+/g,' ').replace(/\s*[\u2192>]+$/,'');
  if(!href||href==='#'||href==='#top'||!t||t.length>24||seen[href+t]||!document.getElementById(href.slice(1)))return;
  if(a.classList.contains('brand')||a.classList.contains('logo'))return;
  if(links.some(function(x){return x.t.toLowerCase()===t.toLowerCase()}))return;
@@ -45,7 +45,7 @@ if(panelStyles[style]){
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();
   if(style==='command'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggle.click();}});
  panel.addEventListener('click',function(e){if(e.target===panel)close();});
- if(brand&&brand.nextSibling)host.insertBefore(toggle,brand.nextSibling);else host.appendChild(toggle);
+ toggle.setAttribute('aria-controls','n15Panel');panel.id='n15Panel';host.appendChild(toggle);
 }else{
  if(brand&&brand.nextSibling)host.insertBefore(nav,brand.nextSibling);else host.appendChild(nav);
 }

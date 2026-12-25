@@ -89,7 +89,7 @@ const CONCEPTS=[
    "devops"
   ],
   "demoMoment": "Drag the timeline to the breaking migration and watch dependent queries turn red.",
-  "killRisk": "Parsing arbitrary SQL. Support a small honest subset and label it.",
+  "killRisk": "Parsing arbitrary SQL. Support a defined subset and label it clearly.",
   "firstMove": "Define five migration types and the risk rules before the timeline UI."
  },
  {
@@ -150,7 +150,7 @@ const CONCEPTS=[
    "pitch"
   ],
   "demoMoment": "Sweep ten thousand seeded log lines down to three pinned causes.",
-  "killRisk": "Fake intelligence claims. Show the grouping rules on screen.",
+  "killRisk": "Unproven intelligence claims. Show the grouping rules on screen.",
   "firstMove": "Seed a log storm with planted causes, then the sweep and pin flow."
  },
  {
