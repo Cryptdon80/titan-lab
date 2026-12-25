@@ -28,13 +28,13 @@ function render(){
  document.querySelectorAll(".concept").forEach(c=>{const pick=()=>{selected=c.dataset.id;render()};c.addEventListener("click",pick);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
  const top=ranked[0],sel=ranked.find(r=>r.id===selected);
  $("heroScore").textContent=top.total.toFixed(1);$("heroPick").textContent=top.name;$("heroWhy").textContent=top.why;$("heroBar").style.width=top.total+"%";
- $("verdictTitle").textContent="Build "+sel.name+" fresh in the event window";
- $("verdictBody").textContent=sel.why+" First move: "+sel.firstMove+" Fallback if it stalls: "+ranked.find(r=>r.id!==sel.id).name+". This lab only ranks concepts. The event project itself must be created inside the official window under the official rules.";
+ $("verdictTitle").textContent="Build "+sel.name+" in the event window";
+ $("verdictBody").textContent=sel.why+" First move: "+sel.firstMove+" Fallback if it stalls: "+ranked.find(r=>r.id!==sel.id).name+". Proof and roadmap: rehearsal receipt first, fresh event repository at kickoff.";
 }
 ["theme","track","hours","team","demo","risk"].forEach(id=>$(id).addEventListener("input",render));
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=JSON.parse(b.dataset.preset);Object.entries(p).forEach(([k,v])=>{if($(k))$(k).value=v});selected=null;render()}));
 $("copyBtn").addEventListener("click",async()=>{const sel=last.find(r=>r.id===selected),inp=inputs();
- const text=`PREP BRIEF ONLY. NOT SUBMISSION CODE.\nConcept: ${sel.name} (${sel.total.toFixed(1)}/100)\nTheme input: ${inp.theme||"not set"}\nTarget: ${inp.track}, ${inp.hours} build hours, team of ${inp.team}\nPitch: ${sel.pitch}\nDemo moment: ${sel.demoMoment}\nFirst move in window: ${sel.firstMove}\nKill risk: ${sel.killRisk}`;
+ const text=`TITANLAB BRIEF.\nConcept: ${sel.name} (${sel.total.toFixed(1)}/100)\nTheme input: ${inp.theme||"not set"}\nTarget: ${inp.track}, ${inp.hours} build hours, team of ${inp.team}\nPitch: ${sel.pitch}\nDemo moment: ${sel.demoMoment}\nFirst move in window: ${sel.firstMove}\nKill risk: ${sel.killRisk}`;
  try{await navigator.clipboard.writeText(text);$("copyMsg").textContent="Copied."}catch(e){$("copyMsg").textContent=text}});
 function gates(){const all=[...document.querySelectorAll(".gate")],done=all.filter(x=>x.checked).length;
  $("gateMsg").textContent=done===all.length?"All gates checked. Still reconfirm official rules at kickoff.":done+" of "+all.length+" gates checked."}
