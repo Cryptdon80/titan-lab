@@ -1,0 +1,37 @@
+/* Light and dark contrast fix 2026-12-26. Light muted and green text
+   sat just under 4.5 on the tinted page gradient, solid buttons were
+   white on mid green. Dark theme flipped --ink light, so proof panel,
+   active filter and bin cards became light surfaces with pale text. */
+html[data-theme="light"]{--muted:#3f5a49;--green:#166534}
+html[data-theme="light"] .btn.solid{background:linear-gradient(135deg,#15803d,#3f6212);color:#ffffff}
+html[data-theme="light"] .sx-btn{background:linear-gradient(145deg,#15803d,#166534);color:#ffffff}
+html[data-theme="light"] .sx-kicker{color:#166534}
+html[data-theme="light"] .score-ring span{color:#3f5a49}
+html[data-theme="dark"]{--green:#4ade80;--lime:#a3e635}
+html[data-theme="dark"] .btn.solid{background:linear-gradient(135deg,#15803d,#3f6212);color:#ffffff}
+html[data-theme="dark"] .sx-btn{background:linear-gradient(145deg,#15803d,#166534);color:#ffffff}
+html[data-theme="dark"] .sx-kicker{color:#4ade80}
+html[data-theme="dark"] .proof{background:#0d2b1a;color:#e9f7ec;border:1px solid #1e4630}
+html[data-theme="dark"] .proof h2{color:#e9f7ec}
+html[data-theme="dark"] .proof h3{color:#a3e635}
+html[data-theme="dark"] .proof li{color:#c9e4cf}
+html[data-theme="dark"] .filters button{background:#10291b;color:#eaffef;border-color:#2c5c40}
+html[data-theme="dark"] .filters button.on{background:#eaffef;color:#12291c;border-color:#eaffef}
+html[data-theme="dark"] .bin{background:#10291b;color:#eaffef;border-color:#1e4630}
+html[data-theme="dark"] .bin-meta{color:#b7d3c0}
+html[data-theme="dark"] .bin:hover{border-color:#4ade80}
+html[data-theme="dark"] .bar{background:#1e4630}
+html[data-theme="dark"] .receipt{background:#142e1f;border-color:#2c5c40;color:#eaffef}
+html[data-theme="dark"] .receipt p{color:#c9e4cf}
+html[data-theme="dark"] .receipt code,html[data-theme="dark"] .receipt h3{color:#eaffef}
+html[data-theme="dark"] .receipt button{background:#0d2417;color:#eaffef;border-color:#2c5c40}
+html[data-theme="dark"] .receipt .flag{color:#fca5a5}
+html[data-theme="dark"] .map-plane{background:#dff0dc;color:#12291c}
+html[data-theme="dark"] #campusMap text{fill:#12291c}
+html[data-theme="dark"] .score-ring span{color:#b7d3c0}
+html[data-theme="dark"] .stats div{background:rgba(16,41,27,.92)}
+html[data-theme="dark"] .stats dt{color:#b7d3c0}
+html[data-theme="dark"] .legend{color:#b7d3c0}
+html[data-theme="dark"] footer{color:#b7d3c0}
+html[data-theme="light"] .score-ring strong,html[data-theme="light"] .score-ring span{background:#ffffff;padding:0 8px;border-radius:8px}
+html[data-theme="dark"] .score-ring strong,html[data-theme="dark"] .score-ring span{background:#10291b;padding:0 8px;border-radius:8px}

@@ -1,0 +1,22 @@
+/* Light and dark contrast fix 2026-12-26. Orb tile labels were white
+   on bright gradient tops in both themes. White mode overrides were
+   unscoped, so dark mode kept dark sens numbers and dark red kill
+   text on dark panels. */
+.orb-tile{color:#ffffff}
+.t1{background:linear-gradient(145deg,#b45309,#92400e)}
+.t2{background:linear-gradient(145deg,#0369a1,#1e40af)}
+.t3{background:linear-gradient(145deg,#a21caf,#6d28d9)}
+.t4{background:linear-gradient(145deg,#047857,#065f46)}
+.card-gradient{background:linear-gradient(135deg,#be185d,#6d28d9 55%,#1e40af);color:#ffffff}
+.idea-card p{opacity:1}
+.check.done{opacity:.85}
+html[data-theme="dark"] .sens b{color:#f4f6fb}
+html[data-theme="dark"] .sens span{color:#c3c9d6}
+html[data-theme="dark"] .kill{color:#fda4af}
+html[data-theme="dark"] .card p,html[data-theme="dark"] .duel-card p,
+html[data-theme="dark"] .proof-grid ul,html[data-theme="dark"] .sub,
+html[data-theme="dark"] .rank small,html[data-theme="dark"] .meta,
+html[data-theme="dark"] dt,html[data-theme="dark"] footer,
+html[data-theme="dark"] .menu-foot,html[data-theme="dark"] .menu-label{color:#c3c9d6}
+html[data-theme="dark"] .msg{color:#a5f3fc}
+html[data-theme="dark"] label output{color:#22d3ee}

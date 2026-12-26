@@ -1,0 +1,44 @@
+/* Light and dark contrast fix 2026-12-26. Day cells were pale blue
+   text on pale blue in both themes, sealed demo cells white on light
+   blue. Dark theme kept white cards and chips with pale text. */
+.day-cell{color:#3d4f7d;background:#edf2fe;border-color:#bfcff2}
+.day-cell.t-demo{color:#071633}
+.day-cell.t-release{color:#220b45}
+.day-cell.t-build,.day-cell.t-test,.day-cell.t-user{color:#10131f}
+html[data-theme="dark"] .eyebrow{color:#fbbf24}
+html[data-theme="dark"] h1 em{color:#8fbcff}
+html[data-theme="dark"] .map-card{background:#0d1734;border-color:#22315e}
+html[data-theme="dark"] .day-cell:not(.sealed){background:#16224a;color:#b9c8ec;border-color:#2c3f78}
+html[data-theme="dark"] .day-cell.sealed{color:#10131f}
+html[data-theme="dark"] .day-cell.t-demo{color:#071633}
+html[data-theme="dark"] .day-cell.t-release{color:#220b45}
+html[data-theme="dark"] .map-legend{color:#a9b8dd}
+html[data-theme="dark"] .map-msg{color:#8fbcff}
+html[data-theme="dark"] .chip{background:#141c38;color:#eef2ff;border-color:#3a4f8f}
+html[data-theme="dark"] .chip b{opacity:1;color:#b9c8ec}
+html[data-theme="dark"] .chip.active{background:#eef2ff;color:#101830;border-color:#eef2ff}
+html[data-theme="dark"] .chip.active b{color:#33477f}
+html[data-theme="dark"] .search{background:#141c38;border-color:#3a4f8f}
+html[data-theme="dark"] .search input{color:#eef2ff;background:transparent}
+html[data-theme="dark"] .search input::placeholder{color:#93a7d4;opacity:1}
+html[data-theme="dark"] .search svg{color:#a9b8dd}
+html[data-theme="dark"] .empty{background:#0d1734;color:#a9b8dd;border-color:#33477f}
+html[data-theme="dark"] label{color:#eef2ff}
+html[data-theme="dark"] label output{color:#fbbf24}
+html[data-theme="dark"] .day-stage,html[data-theme="dark"] .stage{color:#8fbcff}
+html[data-theme="dark"] .strength{color:#a9b8dd}
+html[data-theme="dark"] .strength.good{color:#a3e635}
+html[data-theme="dark"] .score-ring span{color:#a9b8dd}
+html[data-theme="dark"] .ring-bg{stroke:#22315e}
+html[data-theme="dark"] .score-panel ul{color:#fbbf24}
+html[data-theme="dark"] .health-nums div{background:#141c38;border-color:#22315e}
+html[data-theme="dark"] .health-nums strong{color:#eef2ff}
+html[data-theme="dark"] .health-nums span{color:#a9b8dd}
+html[data-theme="dark"] .bar-track{background:#22315e}
+html[data-theme="dark"] .bar-row .n{color:#a9b8dd}
+html[data-theme="dark"] .next-action{background:#141c38;border-color:#33477f}
+html[data-theme="dark"] .next-action h4{color:#eef2ff}
+html[data-theme="dark"] .next-action p{color:#a9b8dd}
+html[data-theme="dark"] .msg{color:#5eead4}
+html[data-theme="dark"] .msg.bad{color:#fda4af}
+html[data-theme="dark"] footer{color:#a9b8dd}
