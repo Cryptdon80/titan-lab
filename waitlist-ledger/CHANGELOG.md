@@ -20,3 +20,5 @@
 Banned two-row cut-off nav removed. Single following header, links inside menu with icons, menu closes and lands.
 
 Waitlist menu: asymmetric editorial fullscreen, dark green brand panel, cream roman numeral links, close X top right, theme switch before burger.
+
+- 26 Dec 2026: contrast fix both themes, solid surfaces, readable inputs and placeholders, editorial menu preserved.

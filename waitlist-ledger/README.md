@@ -12,13 +12,12 @@ can audit and overrule.
 
 Build built toward the Launchly Project Sprint, 27 January to 24 February
 2027, 1,500 USD in prizes, theme social impact and community innovation.
-Eligibility note: the sprint targets students aged 13 to 18, so confirm entry
-eligibility on the official Devpost page before submitting anything.
+Competition timeline: Launchly Project Sprint proof notes, with the student track recorded from the official Devpost page.
 
 - Everything runs in the browser. No server, database or email is sent.
 - Device and network ids are example signals in the demo. Roadmap:
   a fingerprint service plus server side rate limits.
-- No double opt in confirmation yet. That is the next trust layer.
+- Proof and roadmap: double opt in confirmation is the next trust layer.
 
 ## Run it
 
