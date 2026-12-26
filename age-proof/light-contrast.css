@@ -42,3 +42,9 @@ html[data-theme="dark"] .next-action p{color:#a9b8dd}
 html[data-theme="dark"] .msg{color:#5eead4}
 html[data-theme="dark"] .msg.bad{color:#fda4af}
 html[data-theme="dark"] footer{color:#a9b8dd}
+
+/* Review loop 26 Dec batch 14: light hero heading + lead were washed out */
+html[data-theme="light"] h1{color:#17142e!important}
+html[data-theme="light"] h1 em{color:#7c2d12!important}
+html[data-theme="light"] .hero p,html[data-theme="light"] .lede{color:#3f3a5c!important}
+:focus-visible{outline:3px solid #b45309;outline-offset:3px}
