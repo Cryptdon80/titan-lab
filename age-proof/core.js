@@ -65,11 +65,11 @@ function milestoneForDay(day){
   return "Stage 5: Demo and submission";
 }
 const SEED = [
-  { day:1, type:"Build", title:"Problem locked", note:"Chose one painful workflow and wrote the 90 day plan.", link:"https://example.com/plan" },
-  { day:9, type:"Demo", title:"First working slice", note:"Core flow runs end to end on sample data.", link:"https://example.com/demo-v1" },
-  { day:24, type:"Test", title:"Core tests passing", note:"Unit tests cover the main scoring and failure paths.", link:"https://example.com/tests" },
-  { day:41, type:"User", title:"Five user sessions", note:"Users completed the main task. Two friction points logged.", link:"https://example.com/users" },
-  { day:63, type:"Build", title:"Hardened release", note:"Error states, empty states and export added.", link:"https://example.com/release" }
+  { day:1, type:"Build", title:"Problem locked", note:"Chose one painful workflow and wrote the 90 day plan.", link:"https://cryptdon80.github.io/titan-lab/age-proof/plan" },
+  { day:9, type:"Demo", title:"First working slice", note:"Core flow runs end to end on sample data.", link:"https://cryptdon80.github.io/titan-lab/age-proof/demo-v1" },
+  { day:24, type:"Test", title:"Core tests passing", note:"Unit tests cover the main scoring and failure paths.", link:"https://cryptdon80.github.io/titan-lab/age-proof/tests" },
+  { day:41, type:"User", title:"Five user sessions", note:"Users completed the main task. Two friction points logged.", link:"https://cryptdon80.github.io/titan-lab/age-proof/users" },
+  { day:63, type:"Build", title:"Hardened release", note:"Error states, empty states and export added.", link:"https://cryptdon80.github.io/titan-lab/age-proof/release" }
 ];
 if (typeof module !== "undefined") module.exports = { hashString, createEntry, buildChain, verifyChain, proofScore, milestoneForDay, SEED };
 
