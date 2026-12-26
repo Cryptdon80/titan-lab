@@ -1,0 +1,64 @@
+/* Light contrast fix 2026-12-26. The light switch only swapped theme
+   variables, so hardcoded dark surfaces stayed: metric boxes were
+   rgba(7,10,28,.5) grey with dark text, GPU line was pale #dbe4ff,
+   inputs and check rows stayed dark. Solid light surfaces here. */
+html[data-theme="light"]{--muted:#3d4a73;--mint:#065f46;--violet:#5b21b6;--pink:#9d174d;--danger:#b91c1c;--smuted:#3d4a73;--sa:#065f46;--sa2:#5b21b6}
+html[data-theme="light"] .bg{background:radial-gradient(900px 500px at 85% -5%,rgba(139,124,255,.16),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(56,242,194,.16),transparent 60%),linear-gradient(180deg,#f6f8ff,#edf1fd 55%,#f6f8ff)}
+html[data-theme="light"] .orb{opacity:.22}
+html[data-theme="light"] .grad{background:linear-gradient(92deg,#047857,#1d4ed8 48%,#be185d);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .eyebrow{color:#065f46}
+html[data-theme="light"] a{color:#065f46}
+html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .step,
+html[data-theme="light"] .super-card,html[data-theme="light"] .super-tile{
+  background:#ffffff;border-color:#c9d4f2;color:#101840;
+  box-shadow:0 14px 34px rgba(16,24,64,.10)}
+html[data-theme="light"] .card h3,html[data-theme="light"] .panel h3,html[data-theme="light"] .step h3,
+html[data-theme="light"] .section h2,html[data-theme="light"] .super-card h3,html[data-theme="light"] .super-tools h2{color:#101840}
+html[data-theme="light"] .region,html[data-theme="light"] .models,html[data-theme="light"] .sub,
+html[data-theme="light"] .lede,html[data-theme="light"] .hint,html[data-theme="light"] .honest,
+html[data-theme="light"] .stats dd,html[data-theme="light"] .step p,html[data-theme="light"] .arch p,
+html[data-theme="light"] .status-panel p,html[data-theme="light"] .super-card p,html[data-theme="light"] .super-sub,
+html[data-theme="light"] footer,html[data-theme="light"] label{color:#3d4a73}
+html[data-theme="light"] .score{color:#065f46}
+html[data-theme="light"] .score small{color:#3d4a73}
+html[data-theme="light"] .gpu{color:#24306b}
+html[data-theme="light"] .gpu svg,html[data-theme="light"] .step svg{stroke:#5b21b6}
+html[data-theme="light"] .metrics div{background:#e9eefc;border:1px solid #d3ddf6}
+html[data-theme="light"] .metrics b{color:#101840}
+html[data-theme="light"] .metrics span{color:#33406b}
+html[data-theme="light"] .bar{background:#d9e2f7}
+html[data-theme="light"] .weights span{background:#ffffff;border-color:#c9d4f2;color:#33406b}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea,
+html[data-theme="light"] .super-card input,html[data-theme="light"] .super-card select,
+html[data-theme="light"] .super-card textarea{background:#ffffff;color:#101840;border-color:#aab8dd}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#55628a;opacity:1}
+html[data-theme="light"] .btn{background:#ffffff;color:#101840;border-color:#aab8dd}
+html[data-theme="light"] .btn-ghost{background:#ffffff;color:#101840}
+html[data-theme="light"] .btn-primary{background:linear-gradient(92deg,#0da678,#22c98d);color:#03251a;border:0}
+html[data-theme="light"] .btn-danger{color:#b91c1c;background:#fff1f2;border-color:#f3b8c0}
+html[data-theme="light"] .btn:disabled{opacity:1;background:#e4eaf8;color:#44527e;border-color:#c9d4f2}
+html[data-theme="light"] .checks li{background:#e9eefc;color:#101840}
+html[data-theme="light"] .checks small{color:#3d4a73}
+html[data-theme="light"] .checks .mark{background:#cfdcfb;color:#101840}
+html[data-theme="light"] .checks li.pass .mark{background:#047857;color:#ffffff}
+html[data-theme="light"] .checks li.fail .mark{background:#b91c1c;color:#ffffff}
+html[data-theme="light"] .badge{background:#ffffff;color:#33406b;border-color:#aab8dd}
+html[data-theme="light"] .badge.ok{background:#047857;color:#ffffff}
+html[data-theme="light"] .badge.bad{background:#b91c1c;color:#ffffff}
+html[data-theme="light"] .verdict{color:#b91c1c}
+html[data-theme="light"] .table-wrap{border-color:#c9d4f2;background:#ffffff}
+html[data-theme="light"] table{background:#ffffff;color:#101840}
+html[data-theme="light"] th{color:#33406b}
+html[data-theme="light"] td{color:#101840}
+html[data-theme="light"] td code,html[data-theme="light"] .root-panel code{color:#065f46}
+html[data-theme="light"] .root-panel span{color:#33406b}
+html[data-theme="light"] .face{color:#101840;border-color:rgba(91,33,182,.55);
+  background:linear-gradient(145deg,rgba(56,242,194,.5),rgba(139,124,255,.5))}
+html[data-theme="light"] .float-card small{color:#3d4a73}
+html[data-theme="light"] .float-card svg{stroke:#047857}
+html[data-theme="light"] .menu a span{color:#065f46}
+html[data-theme="light"] .super-out{background:#eef3ff;color:#101840;border-color:#c9d4f2}
+html[data-theme="light"] .super-out strong{color:#065f46}
+html[data-theme="light"] .super-btn{background:#065f46;color:#ffffff}
+html[data-theme="light"] .super-card h3 svg,html[data-theme="light"] .super-tile svg{color:#047857}
+html[data-theme="light"] .status-panel strong{color:#065f46}
