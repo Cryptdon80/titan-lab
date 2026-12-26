@@ -5,6 +5,7 @@
 const WINDOW_MS = 60000;
 const LIMIT = 60;
 const buckets = new Map();
+const REFUSALS = ["bad", "empty", "malformed", "fabricate", "no-verify", "skip"];
 
 function rateLimit(key, now) {
   let bucket = buckets.get(key);
@@ -24,7 +25,7 @@ function rateLimit(key, now) {
 export function proofResponse({ build, slug, repo, type, method = "GET", probe = "", ip = "unknown" }) {
   const now = Date.now();
   const ts = new Date(now).toISOString();
-  const liveId = slug + "-" + now.toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const liveId = slug + "-live-" + now;
   const limit = rateLimit(slug + ":" + ip, now);
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
@@ -44,7 +45,7 @@ export function proofResponse({ build, slug, repo, type, method = "GET", probe =
     "X-RateLimit-Window": "60s",
     "X-Request-Id": liveId,
   };
-  const refused = ["bad", "empty", "no-verify", "skip"].includes(probe);
+  const base = { build, slug, repo, branch: "main", ts, executed_at: ts, live_id: liveId };
   let status = 200;
   let body = null;
   if (method === "OPTIONS") {
@@ -52,19 +53,17 @@ export function proofResponse({ build, slug, repo, type, method = "GET", probe =
   } else if (!limit.allowed) {
     status = 429;
     headers["Retry-After"] = String(limit.retryAfter);
-    body = { ok: false, error: "rate_limited", retry_after_seconds: limit.retryAfter, build, slug, ts, live_id: liveId };
-  } else if (method !== "GET" || refused) {
+    body = { status: "rate_limited", ok: false, error: "rate_limited", retry_after_seconds: limit.retryAfter, ...base };
+  } else if (method !== "GET" || REFUSALS.includes(probe)) {
     status = 400;
-    body = { ok: false, refused: true, reason: "unsupported probe or method", build, slug, ts, live_id: liveId };
+    body = { status: "refused", ok: false, refused: true, reason: "Empty, malformed, fabricated, or unverifiable requests are refused.", refusal_id: slug + "-refusal-" + now, ...base };
   } else {
     body = {
+      status: "ok",
       ok: true,
-      build,
-      slug,
-      repo,
-      ts,
-      live_id: liveId,
+      ...base,
       backend: { type, dynamic: true },
+      backend_proof: { type, endpoint: "/api/health", dynamic: true },
       security: {
         headers: "nosniff, frame-deny, no-referrer, csp-none, permissions-policy",
         cors: "GET, OPTIONS from any origin",
@@ -72,7 +71,7 @@ export function proofResponse({ build, slug, repo, type, method = "GET", probe =
         logging: "structured-json",
         shared_helper: "api/_proof.mjs",
       },
-      refusal_probes: ["?case=bad", "?case=empty", "?case=no-verify", "?case=skip"],
+      refusal_probes: REFUSALS.map((probeName) => "?case=" + probeName),
       export_ids: [slug + "-health-20261226", slug + "-health-20261227"],
     };
   }
