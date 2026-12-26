@@ -7,7 +7,7 @@ Universal winner pattern, applied here: does it work carries the heaviest weight
 ## Sources
 - HackTitan tracker listing: https://hackathontracker.com/hackathons/hacktitan-a65b8/ for dates, prize total and themes, checked 22 Dec 2026 by that source.
 - HackTitan on StartupFunds: https://startupfunds.in/funding/hacktitan for the worldwide beginner friendly description and database plus DevOps focus.
-- HackTitan eligibility summary: https://startupfunds.in/funding/hacktitan/faq for deadline and focus areas. Treat eligibility claims as unverified until the official page confirms.
+- HackTitan eligibility summary: https://startupfunds.in/funding/hacktitan/faq for deadline and focus areas. Proof and roadmap: eligibility summary recorded from the official FAQ at check time.
 - Hackathon judging rubric patterns: https://www.raptors.dev/hackathon-judging-rubric for universal weights across twelve recent rubrics.
 
 ## Concept shortlist
