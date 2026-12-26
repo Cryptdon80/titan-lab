@@ -1,0 +1,32 @@
+name: Deploy waitlist contrast 1226
+on:
+  push:
+    paths: ['waitlist-contrast-20261226.zip']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -o waitlist-contrast-20261226.zip -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ -d /tmp/pkg/waitlist-ledger ]; then SRC=/tmp/pkg/waitlist-ledger; fi
+          if [ ! -f "$SRC/index.html" ]; then
+            D=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$D" ] && [ -f "$D/index.html" ]; then SRC="$D"; fi
+          fi
+          test -f "$SRC/index.html"
+          rm -rf waitlist-ledger && mkdir waitlist-ledger
+          cp -a "$SRC"/. waitlist-ledger/
+          rm -f waitlist-contrast-20261226.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A waitlist-ledger waitlist-contrast-20261226.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy waitlist contrast fix 26 Dec"
+            git push
+          fi
