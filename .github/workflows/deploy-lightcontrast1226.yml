@@ -1,0 +1,46 @@
+name: Deploy light contrast 1226
+on:
+  push:
+    paths:
+      - nodeproof-light-contrast-fix.zip
+      - ageproof-light-contrast-fix.zip
+      - beyondlab-light-contrast-fix.zip
+      - wasteproof-light-contrast-fix.zip
+permissions:
+  contents: write
+concurrency:
+  group: deploy-lightcontrast1226
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract each zip only into its subfolder
+        run: |
+          set -euo pipefail
+          deploy() {
+            zip="$1"
+            dir="$2"
+            if [ -f "$zip" ]; then
+              echo "Deploying $zip into $dir/ only"
+              unzip -l "$zip"
+              if unzip -Z1 "$zip" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+                echo "Unsafe path in $zip" >&2
+                exit 1
+              fi
+              mkdir -p "$dir"
+              unzip -o "$zip" -d "$dir"
+              rm "$zip"
+            fi
+          }
+          deploy nodeproof-light-contrast-fix.zip node-proof
+          deploy ageproof-light-contrast-fix.zip age-proof
+          deploy beyondlab-light-contrast-fix.zip beyond-lab
+          deploy wasteproof-light-contrast-fix.zip waste-proof
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A -- node-proof age-proof beyond-lab waste-proof nodeproof-light-contrast-fix.zip ageproof-light-contrast-fix.zip beyondlab-light-contrast-fix.zip wasteproof-light-contrast-fix.zip
+          git status --short
+          git diff --cached --quiet || git commit -m "Deploy light contrast fixes to subfolders"
+          git push
