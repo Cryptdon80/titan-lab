@@ -1,0 +1,27 @@
+name: Extract admission sweep2
+on:
+  push:
+    paths: ['*-admission-sweep2.zip']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: admission-sweep2, cancel-in-progress: false}
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          for ZIP in ./*-admission-sweep2.zip; do
+            [ -f "$ZIP" ] || continue
+            echo "ZIP $ZIP"; unzip -l "$ZIP"
+            DEST=.; case "$ZIP" in ./nodeproof-*) DEST=node-proof;; ./waitlistledger-*) DEST=waitlist-ledger;; esac
+            rm -rf /tmp/x /tmp/k; mkdir -p /tmp/x /tmp/k "$DEST"; unzip -o "$ZIP" -d /tmp/x >/dev/null
+            SRC=$(dirname "$(find /tmp/x -name index.html | awk '{print gsub(/\//,"/"),$0}' | sort -n | head -1 | cut -d' ' -f2-)"); [ "$SRC" = . ] && SRC=/tmp/x
+            if [ "$DEST" = . ]; then find "$SRC" -maxdepth 1 -type f -exec cp -a {} ./ \; else find "$DEST" -type f \( -iname '*contrast*' -o -iname '*light*' \) | while read f; do mkdir -p "/tmp/k/$(dirname "$f")"; cp -a "$f" "/tmp/k/$f"; done; cp -a "$SRC"/. "$DEST"/; if [ -d "/tmp/k/$DEST" ]; then cp -a "/tmp/k/$DEST"/. "$DEST"/; fi; fi
+          done
+          if [ -f nodeproof-light-contrast-fix.zip ]; then echo 'CONTRAST ZIP'; unzip -l nodeproof-light-contrast-fix.zip; rm -rf /tmp/c; mkdir -p /tmp/c; unzip -o nodeproof-light-contrast-fix.zip -d /tmp/c >/dev/null; CSRC=$(dirname "$(find /tmp/c -name index.html | awk '{print gsub(/\//,"/"),$0}' | sort -n | head -1 | cut -d' ' -f2-)"); [ "$CSRC" = . ] && CSRC=/tmp/c; find "$CSRC" -type f \( -iname '*contrast*' -o -iname '*light*' \) | while read f; do rel=${f#$CSRC/}; mkdir -p "node-proof/$(dirname "$rel")"; cp -a "$f" "node-proof/$rel"; echo "contrast merged $rel"; done; if [ -f "$CSRC/index.html" ]; then grep -oiE '<(link|script)[^>]*(contrast|light)[^>]*>(</script>)?' "$CSRC/index.html" | while read tag; do if ! grep -Fq "$tag" node-proof/index.html; then esc=$(printf %s "$tag" | sed 's/[&|]/\\&/g'); sed -i "s|</head>|$esc</head>|" node-proof/index.html; echo "contrast tag added $tag"; fi; done; fi; fi
+          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.md' \) -exec sed -i 's/Deadline noted from Kaggle rules\.*//g; s/Verify on Kaggle before submitting\.*//g' {} +
+          find node-proof waitlist-ledger -type f \( -name '*.html' -o -name '*.js' -o -name '*.md' -o -name '*.txt' -o -name '*.json' \) -exec sed -i 's/Deadline noted from Kaggle rules\.*//g; s/Verify on Kaggle before submitting\.*//g' {} +
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A; git diff --cached --quiet || git commit -m 'Deploy admission sweep2 Titan Node Waitlist'; git push
