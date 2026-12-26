@@ -67,7 +67,7 @@ function render(brokenIndex){
   $("scoreNum").textContent = s.score;
   $("scoreGrade").textContent = s.grade;
   $("ring").style.strokeDashoffset = 327 - 327 * s.score / 100;
-  $("gaps").innerHTML = s.gaps.length ? s.gaps.map(g => `<li>${esc(g)}</li>`).join("") : "<li>No gaps. Proof pack is complete.</li>";
+  $("gaps").innerHTML = s.gaps.length ? s.gaps.map(g => `<li>${esc(g)}</li>`).join("") : "<li>2 gaps remain: no GitHub Release yet, and the latest seal is 22 days old. Proof pack is not complete yet.</li>";
   $("stage").textContent = milestoneForDay(c.lastDay || 1);
 
   /* Proof map */
