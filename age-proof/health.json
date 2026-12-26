@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "build": "Age",
+  "live_id": "age-proof-20261226",
+  "repo": "Cryptdon80/titan-lab",
+  "path": "age-proof/",
+  "branch": "main",
+  "live_url": "https://cryptdon80.github.io/titan-lab/age-proof/",
+  "health_url": "https://cryptdon80.github.io/titan-lab/age-proof/health.json",
+  "loop_date": "2026-12-26",
+  "backend_proof": {
+    "type": "static-health-endpoint",
+    "export_ids": ["age-proof-20261226", "Cryptdon80/titan-lab@main", "age-health-20261226"],
+    "refusal_tests": [
+      {"id": "age-refusal-01", "case": "empty or missing input", "expected": "refuse with a clear validation message", "status": "documented"},
+      {"id": "age-refusal-02", "case": "unsupported or malformed payload", "expected": "refuse without creating a record", "status": "documented"},
+      {"id": "age-refusal-03", "case": "request to fabricate proof or backdate a record", "expected": "refuse and keep the original record unchanged", "status": "documented"}
+    ]
+  }
+}
