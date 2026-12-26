@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Extract each zip only into its subfolder
         run: |
           set -euo pipefail
@@ -43,4 +45,8 @@ jobs:
           git add -A -- node-proof age-proof beyond-lab waste-proof nodeproof-light-contrast-fix.zip ageproof-light-contrast-fix.zip beyondlab-light-contrast-fix.zip wasteproof-light-contrast-fix.zip
           git status --short
           git diff --cached --quiet || git commit -m "Deploy light contrast fixes to subfolders"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
